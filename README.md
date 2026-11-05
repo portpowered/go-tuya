@@ -12,6 +12,8 @@ A Go client for Tuya Device Sharing. It provides QR authentication, home and
 device queries, device commands, event listeners, capability conversion, and
 camera RTC signaling. Applications supply and store account credentials.
 
+To use Tuya and Smart Life devices from ChatGPT, Claude or another AI assistant without writing code, see [Tuya MCP](https://github.com/portpowered/port-os-smart-home-cloud-mcp/blob/main/providers/tuya-mcp.md) in Port OS Smart Home Cloud MCP.
+
 ## Install
 
 Requires Go 1.24 or later.
