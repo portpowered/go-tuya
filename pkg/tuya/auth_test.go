@@ -554,3 +554,28 @@ func TestAuthService_RejectionsWithSymbolicCodesAreProviderFailures(t *testing.T
 		}
 	}
 }
+
+func TestAuthService_SuccessWithoutResultIsProtocolFailure(t *testing.T) {
+	t.Parallel()
+
+	for _, body := range []string{`{"success":true,"t":1}`, `{"t":1}`} {
+		mockHandler := func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			writeSyntheticResponseBody(t, w, body)
+		}
+
+		authService, server := setupAuthServiceWithMockServer(mockHandler)
+
+		_, err := authService.ValidateLoginCode(context.Background(), ValidateLoginCodeRequest{
+			LoginCode: authFixtureTestLoginCode,
+			UserCode:  authFixtureTestUserCode,
+		})
+
+		server.Close()
+
+		var classified *ClientError
+		if !errors.As(err, &classified) || classified.Kind != ErrorProtocol {
+			t.Fatalf("malformed login answer %s = %v, want a protocol failure", body, err)
+		}
+	}
+}
