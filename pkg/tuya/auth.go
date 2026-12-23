@@ -15,7 +15,12 @@ import (
 // AuthService is the service used to generate the QR code, and then validate the code to get the access token.
 type AuthService service
 
-func decodeAuthResponse(ctx context.Context, response *http.Response, target any) ([]byte, error) {
+// decodeAuthResponse reads an auth response into target. An envelope with
+// success=false is the provider's rejection, returned as ErrorProvider joined
+// with failure before target is decoded: Tuya sends some rejection codes as
+// strings, which the typed envelope cannot hold, and a rejection must not be
+// mistaken for a protocol error.
+func decodeAuthResponse(ctx context.Context, response *http.Response, target any, failure error) ([]byte, error) {
 	body, err := io.ReadAll(response.Body)
 	if err != nil {
 		return nil, transportFailure(ctx)
@@ -23,6 +28,14 @@ func decodeAuthResponse(ctx context.Context, response *http.Response, target any
 
 	if response.StatusCode != http.StatusOK {
 		return nil, responseStatusError(response.StatusCode, body)
+	}
+
+	var outcome struct {
+		Success *bool `json:"success"`
+	}
+
+	if json.Unmarshal(body, &outcome) == nil && outcome.Success != nil && !*outcome.Success {
+		return nil, clientError(ErrorProvider, errors.Join(failure, newAPIError("provider", response.StatusCode, body)))
 	}
 
 	err = json.Unmarshal(body, target)
@@ -137,7 +150,7 @@ func (c *AuthService) GenerateQrCodeForLogin(ctx context.Context, req LoginReque
 
 	var loginResponse wire.QRCodeEnvelope
 
-	responseBody, err := decodeAuthResponse(ctx, response, &loginResponse)
+	responseBody, err := decodeAuthResponse(ctx, response, &loginResponse, errLoginFailure)
 	if err != nil {
 		return LoginResponse{}, err
 	}
@@ -200,7 +213,7 @@ func (c *AuthService) ValidateLoginCode(ctx context.Context, req ValidateLoginCo
 
 	var validateLoginCodeResponse wire.LoginCodeEnvelope
 
-	responseBody, err := decodeAuthResponse(ctx, response, &validateLoginCodeResponse)
+	responseBody, err := decodeAuthResponse(ctx, response, &validateLoginCodeResponse, errLoginCodeValidationFailure)
 	if err != nil {
 		return ValidateLoginCodeResponse{}, err
 	}
