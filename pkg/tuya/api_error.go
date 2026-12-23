@@ -7,7 +7,11 @@ import (
 	"fmt"
 )
 
-const maxTraceIDLength = 64
+const (
+	maxTraceIDLength      = 64
+	maxDecimalCodeLength  = 20
+	maxSymbolicCodeLength = 64
+)
 
 // APIError exposes safe diagnostics without vendor messages, bodies, or URLs.
 // It does not retain an underlying transport cause, which can contain credentials.
@@ -29,7 +33,7 @@ func (e *APIError) DiagnosticCategory() string { return e.category }
 // HTTPStatus returns the response status, or zero if no response arrived.
 func (e *APIError) HTTPStatus() int { return e.status }
 
-// ProviderCode returns a bounded decimal provider code, or an empty string.
+// ProviderCode returns the bounded numeric or symbolic provider code, or an empty string.
 func (e *APIError) ProviderCode() string { return e.code }
 
 // ProviderTraceID returns the bounded provider trace identifier, when supplied.
@@ -102,21 +106,50 @@ func correlateFailure(err error, requestID string) error {
 	return err
 }
 
+// Tuya returns decimal codes such as 1010 and, from some APIs, upper-case
+// symbolic codes such as USER_SESSION_LOSS. Only those two shapes are kept;
+// anything that could carry a message, credential or URL is dropped.
 func boundedProviderCode(code string) string {
+	if decimalProviderCode(code) || symbolicProviderCode(code) {
+		return code
+	}
+
+	return ""
+}
+
+func decimalProviderCode(code string) bool {
 	digits := code
 	if len(digits) > 0 && digits[0] == '-' {
 		digits = digits[1:]
 	}
 
-	if len(digits) == 0 || len(digits) > 20 {
-		return ""
+	if len(digits) == 0 || len(digits) > maxDecimalCodeLength {
+		return false
 	}
 
 	for _, digit := range digits {
-		if digit < '0' || digit > '9' {
-			return ""
+		if !decimalDigit(digit) {
+			return false
 		}
 	}
 
-	return code
+	return true
 }
+
+func symbolicProviderCode(code string) bool {
+	if len(code) == 0 || len(code) > maxSymbolicCodeLength || !upperCaseLetter(rune(code[0])) {
+		return false
+	}
+
+	for _, character := range code {
+		if !upperCaseLetter(character) && !decimalDigit(character) && character != '_' {
+			return false
+		}
+	}
+
+	return true
+}
+
+func upperCaseLetter(character rune) bool { return character >= 'A' && character <= 'Z' }
+
+func decimalDigit(character rune) bool { return character >= '0' && character <= '9' }

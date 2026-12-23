@@ -498,3 +498,27 @@ func TestProviderTraceIdentifiersRejectUnboundedOrStructuredValues(t *testing.T)
 		}
 	}
 }
+
+func TestProviderCodesKeepBoundedNumericAndSymbolicIdentifiers(t *testing.T) {
+	t.Parallel()
+
+	for body, want := range map[string]string{
+		`{"success":false,"code":1010}`:                       "1010",
+		`{"success":false,"code":"-9999"}`:                    "-9999",
+		`{"success":false,"code":"USER_SESSION_LOSS"}`:        "USER_SESSION_LOSS",
+		`{"success":false,"code":"login.code.not_scanned"}`:   "",
+		`{"success":false,"code":"credential-sentinel"}`:      "",
+		`{"success":false,"code":"has space"}`:                "",
+		`{"success":false,"code":"https://private.invalid/"}`: "",
+		`{"success":false,"code":{"nested":1}}`:               "",
+		`{"success":false}`:                                   "",
+	} {
+		if got := newAPIError("provider", 200, []byte(body)).ProviderCode(); got != want {
+			t.Errorf("ProviderCode(%s) = %q, want %q", body, got, want)
+		}
+	}
+
+	if got := boundedProviderCode(strings.Repeat("A", 65)); got != "" {
+		t.Errorf("over-long provider code was retained: %q", got)
+	}
+}
