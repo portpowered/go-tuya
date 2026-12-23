@@ -3,6 +3,7 @@ package tuya
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -512,5 +513,44 @@ func TestAuthService_GenerateQrCodeForLogin_HTTPError(t *testing.T) {
 	// Should handle HTTP error gracefully
 	if err == nil {
 		t.Fatal("Expected error for HTTP 500, got nil")
+	}
+}
+
+func TestAuthService_RejectionsWithSymbolicCodesAreProviderFailures(t *testing.T) {
+	t.Parallel()
+
+	for _, body := range []string{
+		`{"success":false,"code":"USER_NOT_SCANNED","msg":"credential-sentinel","t":1}`,
+		`{"success":false,"msg":"credential-sentinel","t":1}`,
+	} {
+		mockHandler := func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			writeSyntheticResponseBody(t, w, body)
+		}
+
+		authService, server := setupAuthServiceWithMockServer(mockHandler)
+
+		_, validateErr := authService.ValidateLoginCode(context.Background(), ValidateLoginCodeRequest{
+			LoginCode: authFixtureTestLoginCode,
+			UserCode:  authFixtureTestUserCode,
+		})
+		_, generateErr := authService.GenerateQrCodeForLogin(context.Background(), LoginRequest{AccessCode: authFixtureTestUserCode, Schema: ""})
+
+		server.Close()
+
+		for _, err := range []error{validateErr, generateErr} {
+			var classified *ClientError
+			if !errors.As(err, &classified) || classified.Kind != ErrorProvider {
+				t.Fatalf("rejection %s = %v, want a provider failure", body, err)
+			}
+
+			if strings.Contains(err.Error(), "credential-sentinel") {
+				t.Fatalf("rejection exposed the vendor message: %v", err)
+			}
+		}
+
+		if !strings.Contains(validateErr.Error(), "validate login code failed") {
+			t.Errorf("validation rejection lost its sentinel: %v", validateErr)
+		}
 	}
 }
