@@ -155,8 +155,10 @@ func (c *AuthService) GenerateQrCodeForLogin(ctx context.Context, req LoginReque
 		return LoginResponse{}, err
 	}
 
+	// decodeAuthResponse already returned an explicit success=false rejection, so
+	// an envelope that still lacks success=true is malformed.
 	if !dereference(loginResponse.Success) {
-		return LoginResponse{}, clientError(ErrorProvider, errors.Join(errLoginFailure, newAPIError("provider", response.StatusCode, responseBody)))
+		return LoginResponse{}, clientError(ErrorProtocol, errors.Join(errLoginFailure, newAPIError("protocol", response.StatusCode, responseBody)))
 	}
 
 	var qrCode string
@@ -218,10 +220,12 @@ func (c *AuthService) ValidateLoginCode(ctx context.Context, req ValidateLoginCo
 		return ValidateLoginCodeResponse{}, err
 	}
 
+	// decodeAuthResponse already returned an explicit success=false rejection, so
+	// an envelope without success=true and a result is malformed.
 	if !dereference(validateLoginCodeResponse.Success) || validateLoginCodeResponse.Result == nil {
-		diagnostic := newAPIError("provider", response.StatusCode, responseBody)
+		diagnostic := newAPIError("protocol", response.StatusCode, responseBody)
 
-		return ValidateLoginCodeResponse{}, clientError(ErrorProvider, errors.Join(errLoginCodeValidationFailure, diagnostic))
+		return ValidateLoginCodeResponse{}, clientError(ErrorProtocol, errors.Join(errLoginCodeValidationFailure, diagnostic))
 	}
 
 	return ValidateLoginCodeResponse{
