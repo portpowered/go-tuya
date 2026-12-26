@@ -10,8 +10,8 @@
 
 A Go client for the Tuya Device Sharing API. The public package exposes QR-code
 authentication, regional cloud requests, home and device operations, command
-submission, event listeners, capability conversion helpers, and camera RTC
-stream controls. Applications provide and securely store credentials.
+submission, event listeners, capability conversion helpers, and camera
+stream addresses. Applications provide and securely store credentials.
 
 ## Install
 
@@ -41,8 +41,8 @@ import "github.com/portpowered/go-tuya/pkg/tuya"
 - Subscribe to account and device events through the Tuya sharing message
   queue. Parse protocol 4 device-state events and protocol 20 management
   events.
-- Allocate and manage camera RTC streams, when the device and account support
-  the required Tuya flow.
+- Allocate the address of a camera's live stream (RTSP, RTMP, HLS or FLV). An
+  address holds credentials. Ask for a new one for each stream.
 - Convert selected device status codes to local capability values with
   `DeviceCapabilityMap`. The mapping table is intentionally limited to the
   categories and codes listed by `GetSupportedCategories` and
@@ -99,11 +99,7 @@ options are mutually exclusive. The default client has no request timeout. `With
 `WithAuthenticationURL` select endpoints; client options are validated when
 `NewClient` is called. The default cloud endpoint is the US region.
 
-HTTP transport injection also applies to the default HTTP-based RTC signaling.
-Use `WithMQTTClientFactory` to replace the MQTT network client, and
-`WithRTCSignaling` to replace Tuya's RTC signaling edge with a custom
-implementation such as a WebSocket client. RTC media peer connections are
-managed by the caller.
+Use `WithMQTTClientFactory` to replace the MQTT network client.
 
 Token handling is explicit: `Session.Tokens` returns the current token
 snapshot, `AuthService.RefreshToken` returns replacement credentials without
@@ -117,8 +113,7 @@ in source-controlled files. See the [authentication guide](https://portpowered.g
 HTTP, authentication, and wire decoding failures expose `*tuya.ClientError`.
 Use `errors.As` to inspect `Kind` (`ErrorUnauthorized`, `ErrorNotFound`,
 `ErrorTransport`, `ErrorProvider`, `ErrorProtocol`, or `ErrorInvalidOperation`).
-`errors.Is` and `errors.Unwrap` retain the underlying cause. Custom injected
-RTC transports may return their own error types. Some authentication requests
+`errors.Is` and `errors.Unwrap` retain the underlying cause. Some authentication requests
 carry credentials in query parameters; redact errors and request URLs before
 logging them.
 

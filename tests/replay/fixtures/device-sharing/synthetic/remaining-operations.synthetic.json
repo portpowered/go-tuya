@@ -972,11 +972,11 @@
     }
   },
   {
-    "operation_id": "startRTCSession",
+    "operation_id": "allocateDeviceStream",
     "request": {
       "method": "POST",
       "origin": "https://api.example.invalid",
-      "path": "/v1.0/m/life/ipc/device-1/webrtc/session",
+      "path": "/v1.0/m/ipc/device-1/stream/actions/allocate",
       "query": {},
       "headers": {
         "X-appKey": [
@@ -1000,8 +1000,7 @@
       },
       "body": "<encrypted-json>",
       "plain_body": {
-        "sdp": "v=0 synthetic offer",
-        "type": "offer"
+        "type": "rtsp"
       }
     },
     "response": {
@@ -1015,49 +1014,8 @@
         "success": true,
         "t": 1700000000000,
         "result": {
-          "session_id": "session-1",
-          "sdp": "v=0 synthetic answer"
+          "url": "rtsps://stream.example.invalid:443/v1/camera"
         }
-      }
-    }
-  },
-  {
-    "operation_id": "stopRTCSession",
-    "request": {
-      "method": "DELETE",
-      "origin": "https://api.example.invalid",
-      "path": "/v1.0/m/life/ipc/device-1/webrtc/session/session-1",
-      "query": {},
-      "headers": {
-        "X-appKey": [
-          "synthetic-client-id"
-        ],
-        "X-requestId": [
-          "<uuid>"
-        ],
-        "X-sign": [
-          "<tuya-signature>"
-        ],
-        "X-time": [
-          "<unix-millis>"
-        ],
-        "X-token": [
-          "synthetic-access-token"
-        ]
-      },
-      "body": ""
-    },
-    "response": {
-      "status": 200,
-      "headers": {
-        "Content-Type": [
-          "application/json"
-        ]
-      },
-      "body": {
-        "success": true,
-        "t": 1700000000000,
-        "result": true
       }
     }
   },

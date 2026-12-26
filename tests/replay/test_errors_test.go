@@ -13,6 +13,7 @@ var (
 	errReplayTestAddDeviceUserResult = errors.New("addDeviceUser fixture result is not a string")
 	errReplayTestCommandFailed       = errors.New("command failed")
 	errReplayTestDeleteFailed        = errors.New("delete failed")
+	errReplayTestStreamAddress       = errors.New("stream address does not match the reply")
 	errReplayTestDeleteUserFailed    = errors.New("delete user failed")
 	errReplayTestEncdataMissing      = errors.New("encdata query parameter is missing")
 	errReplayTestRenameFailed        = errors.New("rename failed")

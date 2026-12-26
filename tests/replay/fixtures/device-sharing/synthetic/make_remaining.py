@@ -26,8 +26,7 @@ pairs = [
     ("queryDeviceSpecification", "GET", "/v1.1/m/life/device-1/specifications", None, None, {}),
     ("refreshAccessToken", "GET", "/v1.0/m/token/synthetic-refresh-token", None, None, {"expireTime":7200,"uid":"synthetic-user-id","accessToken":"synthetic-rotated-access","refreshToken":"synthetic-rotated-refresh"}),
     ("getMessageQueueConfig", "POST", "/v1.0/m/life/ha/access/config", None, {"linkId":"<uuid>"}, {"url":"ssl://mqtt.example.invalid:8883","clientId":"synthetic-mqtt-client","username":"synthetic-user","password":"synthetic-password","expireTime":7200,"topic":{"ownerId":{"sub":"cloud/owner/in/channel"},"devId":{"sub":"cloud/device/{devId}/in/channel"}}}),
-    ("startRTCSession", "POST", "/v1.0/m/life/ipc/device-1/webrtc/session", None, {"sdp":"v=0 synthetic offer","type":"offer"}, {"session_id":"session-1","sdp":"v=0 synthetic answer"}),
-    ("stopRTCSession", "DELETE", "/v1.0/m/life/ipc/device-1/webrtc/session/session-1", None, None, True),
+    ("allocateDeviceStream", "POST", "/v1.0/m/ipc/device-1/stream/actions/allocate", None, {"type":"rtsp"}, {"url":"rtsps://stream.example.invalid:443/v1/camera"}),
     ("deleteDevice", "DELETE", "/v1.0/devices/device-1", None, None, True),
 ]
 output=[]

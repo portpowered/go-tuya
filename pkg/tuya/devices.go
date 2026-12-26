@@ -241,14 +241,38 @@ func (c *DevicesService) SendCommands(ctx context.Context, req SendCommandsReque
 	}, nil
 }
 
-// GetDeviceStreamAllocate allocates a stream for a device.
-func (c *DevicesService) GetDeviceStreamAllocate(_ context.Context, _ GetDeviceStreamAllocateRequest) (GetDeviceStreamAllocateResponse, error) {
-	// Device stream allocation is not implemented yet.
-	return GetDeviceStreamAllocateResponse{
-		StreamURL: "",
-		Success:   false,
-		Message:   "GetDeviceStreamAllocate not yet implemented",
-	}, nil
+// GetDeviceStreamAllocate asks Tuya for the address of a camera's live stream. A sleeping battery camera can answer
+// with a provider error, and its address may not serve the stream until the camera is awake.
+func (c *DevicesService) GetDeviceStreamAllocate(ctx context.Context, req GetDeviceStreamAllocateRequest) (GetDeviceStreamAllocateResponse, error) {
+	if req.DeviceID == "" {
+		return GetDeviceStreamAllocateResponse{}, clientError(ErrorInvalidOperation, errDeviceIDRequired)
+	}
+
+	streamType := wire.DeviceStreamBodyType(req.Type)
+	if !streamType.Valid() {
+		return GetDeviceStreamAllocateResponse{}, clientError(ErrorInvalidOperation, errStreamTypeUnsupported)
+	}
+
+	body, err := wireRequestMap(wire.DeviceStreamBody{Type: streamType, AdditionalProperties: nil})
+	if err != nil {
+		return GetDeviceStreamAllocateResponse{}, err
+	}
+
+	resp, err := c.client.EncryptedClient.requestOperation(ctx, wire.OperationAllocateDeviceStream(), []any{req.DeviceID}, nil, body, &req)
+	if err != nil {
+		return GetDeviceStreamAllocateResponse{}, err
+	}
+
+	wireResponse, err := decodeWireResponse[wire.DeviceStreamEnvelope](resp)
+	if err != nil {
+		return GetDeviceStreamAllocateResponse{}, err
+	}
+
+	if wireResponse.Result == nil || dereference(wireResponse.Result.Url) == "" {
+		return GetDeviceStreamAllocateResponse{}, clientError(ErrorProtocol, errStreamURLMissing)
+	}
+
+	return GetDeviceStreamAllocateResponse{StreamURL: *wireResponse.Result.Url}, nil
 }
 
 // QueryDeviceStatus retrieves the current status of a device.

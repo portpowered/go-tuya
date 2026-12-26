@@ -159,7 +159,6 @@ type Session struct {
 	MessageQueue *SharingMessageQueueImpl
 
 	mqttClientFactory MQTTClientFactory
-	rtcSignaling      RTCSignaling
 }
 
 // SharingMessageQueueImpl implements the MessageQueue interface.
@@ -298,11 +297,24 @@ type SendCommandsResponse struct {
 	Message string `json:"message,omitempty"`
 }
 
+// StreamType is a kind of camera stream address that Tuya can allocate.
+type StreamType string
+
+// Stream address kinds of the Tuya device sharing SDK.
+const (
+	StreamTypeFLV  StreamType = "flv"
+	StreamTypeHLS  StreamType = "hls"
+	StreamTypeRTMP StreamType = "rtmp"
+	StreamTypeRTSP StreamType = "rtsp"
+)
+
 // GetDeviceStreamAllocateRequest represents a request to allocate a device stream.
 type GetDeviceStreamAllocateRequest struct {
 	Request
 
 	DeviceID string `json:"device_id"`
+	// Type is the kind of address to allocate.
+	Type StreamType `json:"type"`
 }
 
 // GetRequest returns the underlying Request for the GetDeviceStreamAllocateRequest.
@@ -310,37 +322,10 @@ func (r *GetDeviceStreamAllocateRequest) GetRequest() Request {
 	return r.Request
 }
 
-// GetDeviceStreamAllocateResponse represents the response from allocating a device stream.
+// GetDeviceStreamAllocateResponse holds the address of a camera stream.
 type GetDeviceStreamAllocateResponse struct {
+	// StreamURL contains credentials. Ask for a new one for each stream, use it at once, and never log it.
 	StreamURL string `json:"stream_url,omitempty"`
-	Success   bool   `json:"success"`
-	Message   string `json:"message,omitempty"`
-}
-
-// StartRTCStreamRequest contains parameters for starting a WebRTC stream with a Tuya camera.
-type StartRTCStreamRequest struct {
-	Request
-
-	DeviceID string `json:"device_id"`
-	SDPOffer string `json:"sdp_offer"`
-}
-
-// GetRequest returns the underlying Request for the StartRTCStreamRequest.
-func (r *StartRTCStreamRequest) GetRequest() Request {
-	return r.Request
-}
-
-// StopRTCStreamRequest contains parameters for stopping a WebRTC stream.
-type StopRTCStreamRequest struct {
-	Request
-
-	SessionID string `json:"session_id"`
-	DeviceID  string `json:"device_id"`
-}
-
-// GetRequest returns the underlying Request for the StopRTCStreamRequest.
-func (r *StopRTCStreamRequest) GetRequest() Request {
-	return r.Request
 }
 
 // QueryScenesRequest represents a request to query scenes for a home.
@@ -1099,5 +1084,3 @@ var _ OperationRequest = (*GetDeviceUserRequest)(nil)
 var _ OperationRequest = (*ListDeviceUsersRequest)(nil)
 var _ OperationRequest = (*UpdateMultiOutletNameRequest)(nil)
 var _ OperationRequest = (*ListMultiOutletNamesRequest)(nil)
-var _ OperationRequest = (*StartRTCStreamRequest)(nil)
-var _ OperationRequest = (*StopRTCStreamRequest)(nil)

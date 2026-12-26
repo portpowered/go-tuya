@@ -19,7 +19,6 @@ const (
 	CapabilityTypeContactSensor     = "contact-sensor"
 	CapabilityTypeWindowCovering    = "window-covering"
 	CapabilityTypeCamera            = "camera"
-	CapabilityTypeRTCSession        = "rtc-session"
 
 	dpCodeSwitchLED   = "switch_led"
 	dpCodeBrightness  = "bright_value"
@@ -489,24 +488,6 @@ func (c *CameraCapability) SetValue(value any) error {
 	return fmt.Errorf("%w: %v (must be 'idle' or 'streaming')", errInvalidStreamingState, value)
 }
 
-// RTCSessionCapability represents WebRTC session capability.
-type RTCSessionCapability struct{}
-
-// GetCapabilityType returns the capability type for RTC session.
-func (r *RTCSessionCapability) GetCapabilityType() string {
-	return CapabilityTypeRTCSession
-}
-
-// GetValue returns nil as RTC session has no persistent value.
-func (r *RTCSessionCapability) GetValue() any {
-	return nil
-}
-
-// SetValue is a no-op for RTC session capability.
-func (r *RTCSessionCapability) SetValue(_ any) error {
-	return nil
-}
-
 // CapabilityMapping defines how to map Tuya codes to capabilities.
 type CapabilityMapping struct {
 	CapabilityType   string
@@ -834,19 +815,6 @@ func createCameraMapping(tuyaCode string) CapabilityMapping {
 	}
 }
 
-// createRTCSessionMapping creates a mapping for RTC session capability (marker mapping for device discovery).
-func createRTCSessionMapping(tuyaCode string) CapabilityMapping {
-	return CapabilityMapping{
-		CapabilityType: CapabilityTypeRTCSession,
-		TuyaToCapability: func(_ any) (Capability, error) {
-			return &RTCSessionCapability{}, nil
-		},
-		CapabilityToTuya: func(_ Capability) (string, any, error) {
-			return tuyaCode, nil, nil
-		},
-	}
-}
-
 // initializeStandardMappings sets up the default Tuya to capability mappings.
 //
 //nolint:funcorder,funlen // Keep the category map adjacent to its private constructors; splitting its data obscures the mapping.
@@ -942,13 +910,11 @@ func (dcm *DeviceCapabilityMap) initializeStandardMappings() {
 		"sp": {
 			"basic_indicator": createPowerMapping("basic_indicator"),
 			"camera":          createCameraMapping("camera"),
-			"rtc_session":     createRTCSessionMapping("rtc_session"),
 		},
 		// IP Camera (ipc) category mappings
 		"ipc": {
 			"basic_indicator": createPowerMapping("basic_indicator"),
 			"camera":          createCameraMapping("camera"),
-			"rtc_session":     createRTCSessionMapping("rtc_session"),
 		},
 	}
 }
@@ -1192,19 +1158,6 @@ func (dcm *DeviceCapabilityMap) HasCameraCapability(category string) bool {
 	if categoryMappings, exists := dcm.mappings[category]; exists {
 		for _, mapping := range categoryMappings {
 			if mapping.CapabilityType == CapabilityTypeCamera {
-				return true
-			}
-		}
-	}
-
-	return false
-}
-
-// HasRTCSessionCapability checks if a device supports RTC session.
-func (dcm *DeviceCapabilityMap) HasRTCSessionCapability(category string) bool {
-	if categoryMappings, exists := dcm.mappings[category]; exists {
-		for _, mapping := range categoryMappings {
-			if mapping.CapabilityType == CapabilityTypeRTCSession {
 				return true
 			}
 		}
