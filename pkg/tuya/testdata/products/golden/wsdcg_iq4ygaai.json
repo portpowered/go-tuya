@@ -1,0 +1,9 @@
+{
+  "capabilities": [
+    {
+      "type": "temperature-sensor",
+      "value": 21.7
+    }
+  ],
+  "commands": []
+}

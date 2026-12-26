@@ -1,0 +1,220 @@
+{
+  "category": "sp",
+  "productId": "6bmk1remyscwyx6i",
+  "functions": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "nightvision_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"ir_mode\",\"color_mode\"]}"
+    },
+    {
+      "code": "wireless_lowpower",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":10,\"max\":50,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "wireless_awake",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "pir_switch",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\",\"3\"]}"
+    },
+    {
+      "code": "basic_device_volume",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":1,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "humanoid_filter",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_anti_flicker",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "ipc_work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_storge",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "sd_status",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":1,\"max\":5,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "movement_detect_pic",
+      "type": "Raw",
+      "values": "{\"maxlen\":128}"
+    },
+    {
+      "code": "sd_format_state",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":-20000,\"max\":20000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "nightvision_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"ir_mode\",\"color_mode\"]}"
+    },
+    {
+      "code": "wireless_electricity",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":100,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "wireless_powermode",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "wireless_lowpower",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":10,\"max\":50,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "wireless_awake",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "pir_switch",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\",\"3\"]}"
+    },
+    {
+      "code": "doorbell_pic",
+      "type": "Raw",
+      "values": "{\"maxlen\":128}"
+    },
+    {
+      "code": "basic_device_volume",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":1,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "humanoid_filter",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "alarm_message",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "basic_anti_flicker",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "ipc_work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "basic_flip",
+      "value": false
+    },
+    {
+      "code": "basic_osd",
+      "value": true
+    },
+    {
+      "code": "sd_status",
+      "value": 1
+    },
+    {
+      "code": "sd_format",
+      "value": true
+    },
+    {
+      "code": "sd_format_state",
+      "value": 0
+    },
+    {
+      "code": "nightvision_mode",
+      "value": "color_mode"
+    },
+    {
+      "code": "wireless_electricity",
+      "value": 100
+    },
+    {
+      "code": "wireless_powermode",
+      "value": 1
+    },
+    {
+      "code": "wireless_lowpower",
+      "value": 10
+    },
+    {
+      "code": "wireless_awake",
+      "value": false
+    },
+    {
+      "code": "pir_switch",
+      "value": 3
+    },
+    {
+      "code": "basic_device_volume",
+      "value": 51
+    },
+    {
+      "code": "humanoid_filter",
+      "value": false
+    },
+    {
+      "code": "basic_anti_flicker",
+      "value": 0
+    },
+    {
+      "code": "ipc_work_mode",
+      "value": 0
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "category": "dj",
+  "productId": "mki13ie507rlry4r",
+  "functions": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "bright_value_v2",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":10,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "colour_data_v2",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":1000,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "scene_data_v2",
+      "type": "Json",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "music_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "control_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "bright_value_v2",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":10,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "colour_data_v2",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":1000,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "scene_data_v2",
+      "type": "Json",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "music_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "control_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_led",
+      "value": true
+    },
+    {
+      "code": "work_mode",
+      "value": "white"
+    },
+    {
+      "code": "bright_value_v2",
+      "value": 546
+    },
+    {
+      "code": "colour_data_v2",
+      "value": "{\"h\":243,\"s\":860,\"v\":541}"
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    }
+  ]
+}

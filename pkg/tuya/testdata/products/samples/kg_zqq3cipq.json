@@ -1,0 +1,248 @@
+{
+  "category": "kg",
+  "productId": "zqq3cipq",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_7",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_8",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_9",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_10",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_11",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_12",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_13",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_14",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_15",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_16",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_17",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_18",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_19",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_20",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_21",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_22",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_7",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_8",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_9",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_10",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_11",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_12",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_13",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_14",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_15",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_16",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_17",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_18",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_19",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_20",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_21",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_22",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": false
+    },
+    {
+      "code": "switch_7",
+      "value": false
+    },
+    {
+      "code": "switch_8",
+      "value": false
+    },
+    {
+      "code": "switch_9",
+      "value": false
+    },
+    {
+      "code": "switch_10",
+      "value": false
+    },
+    {
+      "code": "switch_11",
+      "value": false
+    },
+    {
+      "code": "switch_12",
+      "value": false
+    },
+    {
+      "code": "switch_13",
+      "value": false
+    },
+    {
+      "code": "switch_14",
+      "value": false
+    },
+    {
+      "code": "switch_15",
+      "value": false
+    },
+    {
+      "code": "switch_16",
+      "value": false
+    },
+    {
+      "code": "switch_17",
+      "value": false
+    },
+    {
+      "code": "switch_18",
+      "value": false
+    },
+    {
+      "code": "switch_19",
+      "value": false
+    },
+    {
+      "code": "switch_20",
+      "value": false
+    },
+    {
+      "code": "switch_21",
+      "value": false
+    },
+    {
+      "code": "switch_22",
+      "value": false
+    }
+  ]
+}

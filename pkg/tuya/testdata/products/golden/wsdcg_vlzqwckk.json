@@ -1,0 +1,13 @@
+{
+  "capabilities": [
+    {
+      "type": "temperature-sensor",
+      "value": 29.8
+    },
+    {
+      "type": "humidity-sensor",
+      "value": 45
+    }
+  ],
+  "commands": []
+}

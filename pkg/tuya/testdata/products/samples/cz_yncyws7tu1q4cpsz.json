@@ -1,0 +1,24 @@
+{
+  "category": "cz",
+  "productId": "yncyws7tu1q4cpsz",
+  "functions": [
+    {
+      "code": "relay_status",
+      "type": "Enum",
+      "values": "{\"range\":[\"power_off\",\"power_on\",\"last\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "relay_status",
+      "type": "Enum",
+      "values": "{\"range\":[\"power_off\",\"power_on\",\"last\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "relay_status",
+      "value": "power_on"
+    }
+  ]
+}

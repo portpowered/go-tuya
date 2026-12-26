@@ -1,0 +1,21 @@
+{
+  "capabilities": [],
+  "error": "failed to convert control: invalid power state value: open",
+  "commands": [
+    {
+      "type": "power",
+      "code": "control",
+      "value": true
+    },
+    {
+      "type": "power",
+      "code": "control",
+      "value": false
+    },
+    {
+      "type": "window-covering",
+      "code": "percent_control",
+      "value": 25
+    }
+  ]
+}

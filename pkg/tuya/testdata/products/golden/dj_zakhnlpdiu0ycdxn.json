@@ -1,0 +1,43 @@
+{
+  "capabilities": [
+    {
+      "type": "power",
+      "value": "off"
+    },
+    {
+      "type": "brightness",
+      "value": 7
+    },
+    {
+      "type": "color-temperature",
+      "value": 153
+    }
+  ],
+  "commands": [
+    {
+      "type": "power",
+      "code": "switch_led",
+      "value": true
+    },
+    {
+      "type": "power",
+      "code": "switch_led",
+      "value": false
+    },
+    {
+      "type": "brightness",
+      "code": "bright_value",
+      "value": 400
+    },
+    {
+      "type": "color",
+      "code": "colour_data_v2",
+      "value": "007801f40320"
+    },
+    {
+      "type": "color-temperature",
+      "code": "temp_value",
+      "value": 279
+    }
+  ]
+}

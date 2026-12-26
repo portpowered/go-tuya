@@ -1,0 +1,10 @@
+{
+  "capabilities": [],
+  "commands": [
+    {
+      "type": "lock",
+      "code": "closed_opened",
+      "value": true
+    }
+  ]
+}

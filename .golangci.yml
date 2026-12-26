@@ -160,6 +160,9 @@ linters:
       - path: cmd/go-tuya/internal/cli/cli_test\.go
         text: "G304:"
         linters: [gosec]
+      - path: pkg/tuya/products_golden_test\.go
+        text: "G304:"
+        linters: [gosec]
       - path: cmd/go-tuya/internal/cli/cli_test\.go
         text: "calculated cyclomatic complexity"
         linters: [cyclop]

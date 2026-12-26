@@ -1,0 +1,42 @@
+{
+  "category": "wsdcg",
+  "productId": "xpxdr5q6vc8aztq0",
+  "functions": [
+    {
+      "code": "temp_unit_convert",
+      "type": "Enum",
+      "values": "{\"range\":[\"c\",\"f\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "va_temperature",
+      "type": "Integer",
+      "values": "{\"unit\":\"C\",\"min\":-400,\"max\":600,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "va_humidity",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":99,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_unit_convert",
+      "type": "Enum",
+      "values": "{\"range\":[\"c\",\"f\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "va_temperature",
+      "value": 219
+    },
+    {
+      "code": "va_humidity",
+      "value": 60
+    },
+    {
+      "code": "temp_unit_convert",
+      "value": "c"
+    }
+  ]
+}

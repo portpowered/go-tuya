@@ -1,0 +1,38 @@
+{
+  "category": "pc",
+  "productId": "t2afic7i3v1bwhfp",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_2",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_2",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": true
+    },
+    {
+      "code": "switch_2",
+      "value": true
+    }
+  ]
+}

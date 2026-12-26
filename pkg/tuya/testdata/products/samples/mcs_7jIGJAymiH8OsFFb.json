@@ -1,0 +1,27 @@
+{
+  "category": "mcs",
+  "productId": "7jIGJAymiH8OsFFb",
+  "functions": [],
+  "status": [
+    {
+      "code": "switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "battery",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":500,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch",
+      "value": false
+    },
+    {
+      "code": "battery",
+      "value": 100
+    }
+  ]
+}

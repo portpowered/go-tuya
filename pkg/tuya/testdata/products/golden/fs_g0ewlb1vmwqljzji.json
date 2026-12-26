@@ -1,0 +1,20 @@
+{
+  "capabilities": [],
+  "commands": [
+    {
+      "type": "power",
+      "code": "switch_fan",
+      "value": true
+    },
+    {
+      "type": "power",
+      "code": "switch_fan",
+      "value": false
+    },
+    {
+      "type": "fan-speed",
+      "code": "fan_speed_percent",
+      "value": 50
+    }
+  ]
+}

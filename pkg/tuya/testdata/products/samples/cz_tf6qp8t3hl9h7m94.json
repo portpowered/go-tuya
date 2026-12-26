@@ -1,0 +1,74 @@
+{
+  "category": "cz",
+  "productId": "tf6qp8t3hl9h7m94",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_2",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_2",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "add_ele",
+      "type": "Integer",
+      "values": "{\"unit\":\"kwh\",\"min\":0,\"max\":50000,\"step\":100,\"scale\":3}"
+    },
+    {
+      "code": "cur_current",
+      "type": "Integer",
+      "values": "{\"unit\":\"A\",\"min\":0,\"max\":80000,\"step\":1,\"scale\":3}"
+    },
+    {
+      "code": "cur_power",
+      "type": "Integer",
+      "values": "{\"unit\":\"W\",\"min\":0,\"max\":200000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "cur_voltage",
+      "type": "Integer",
+      "values": "{\"unit\":\"V\",\"min\":0,\"max\":5000,\"step\":1,\"scale\":1}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": false
+    },
+    {
+      "code": "switch_2",
+      "value": false
+    },
+    {
+      "code": "add_ele",
+      "value": 100
+    },
+    {
+      "code": "cur_current",
+      "value": 2585
+    },
+    {
+      "code": "cur_power",
+      "value": 4258
+    },
+    {
+      "code": "cur_voltage",
+      "value": 2416
+    }
+  ]
+}

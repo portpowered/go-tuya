@@ -1,0 +1,145 @@
+{
+  "category": "sp",
+  "productId": "8zrzjldq07tlxnlv",
+  "functions": [
+    {
+      "code": "basic_indicator",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_nightvision",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_record",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "device_restart",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "basic_indicator",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_nightvision",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "sd_storge",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "sd_status",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_record",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format_state",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "device_restart",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "basic_indicator",
+      "value": false
+    },
+    {
+      "code": "basic_osd",
+      "value": false
+    },
+    {
+      "code": "basic_nightvision",
+      "value": "0"
+    },
+    {
+      "code": "sd_status",
+      "value": 5
+    },
+    {
+      "code": "sd_format",
+      "value": false
+    },
+    {
+      "code": "motion_record",
+      "value": false
+    },
+    {
+      "code": "sd_format_state",
+      "value": 0
+    },
+    {
+      "code": "record_switch",
+      "value": false
+    },
+    {
+      "code": "record_mode",
+      "value": "1"
+    },
+    {
+      "code": "device_restart",
+      "value": false
+    }
+  ]
+}

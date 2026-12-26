@@ -1,0 +1,36 @@
+{
+  "category": "wsdcg",
+  "productId": "xr3htd96",
+  "functions": [],
+  "status": [
+    {
+      "code": "va_temperature",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "va_humidity",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":1000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "battery_percentage",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "va_temperature",
+      "value": 206
+    },
+    {
+      "code": "va_humidity",
+      "value": 618
+    },
+    {
+      "code": "battery_percentage",
+      "value": 100
+    }
+  ]
+}

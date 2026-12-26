@@ -1,0 +1,153 @@
+{
+  "category": "wsdcg",
+  "productId": "qrztc3ev",
+  "functions": [
+    {
+      "code": "temp_unit_convert",
+      "type": "Enum",
+      "values": "{\"range\":[\"c\",\"f\"]}"
+    },
+    {
+      "code": "maxtemp_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":10,\"scale\":1}"
+    },
+    {
+      "code": "minitemp_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":10,\"scale\":1}"
+    },
+    {
+      "code": "maxhum_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "minihum_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_sensitivity",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":3,\"max\":50,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "hum_sensitivity",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":3,\"max\":10,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "va_temperature",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "va_humidity",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "battery_percentage",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_unit_convert",
+      "type": "Enum",
+      "values": "{\"range\":[\"c\",\"f\"]}"
+    },
+    {
+      "code": "maxtemp_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":10,\"scale\":1}"
+    },
+    {
+      "code": "minitemp_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":10,\"scale\":1}"
+    },
+    {
+      "code": "maxhum_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "minihum_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_alarm",
+      "type": "Enum",
+      "values": "{\"range\":[\"cancel\",\"loweralarm\",\"upperalarm\"]}"
+    },
+    {
+      "code": "hum_alarm",
+      "type": "Enum",
+      "values": "{\"range\":[\"cancel\",\"loweralarm\",\"upperalarm\"]}"
+    },
+    {
+      "code": "temp_sensitivity",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":3,\"max\":50,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "hum_sensitivity",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":3,\"max\":10,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "va_temperature",
+      "value": 200
+    },
+    {
+      "code": "va_humidity",
+      "value": 59
+    },
+    {
+      "code": "battery_percentage",
+      "value": 8
+    },
+    {
+      "code": "temp_unit_convert",
+      "value": "c"
+    },
+    {
+      "code": "maxtemp_set",
+      "value": 600
+    },
+    {
+      "code": "minitemp_set",
+      "value": -100
+    },
+    {
+      "code": "maxhum_set",
+      "value": 70
+    },
+    {
+      "code": "minihum_set",
+      "value": 40
+    },
+    {
+      "code": "temp_alarm",
+      "value": "cancel"
+    },
+    {
+      "code": "hum_alarm",
+      "value": "cancel"
+    },
+    {
+      "code": "temp_sensitivity",
+      "value": 6
+    },
+    {
+      "code": "hum_sensitivity",
+      "value": 4
+    }
+  ]
+}

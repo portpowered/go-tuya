@@ -1,0 +1,84 @@
+{
+  "category": "cl",
+  "productId": "g1cp07dsqnbdbbki",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\",\"continue\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "border",
+      "type": "Enum",
+      "values": "{\"range\":[\"up\",\"down\",\"up_delete\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\",\"continue\"]}"
+    },
+    {
+      "code": "work_state",
+      "type": "Enum",
+      "values": "{\"range\":[\"opening\",\"closing\"]}"
+    },
+    {
+      "code": "percent_state",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "border",
+      "type": "Enum",
+      "values": "{\"range\":[\"up\",\"down\",\"up_delete\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "open"
+    },
+    {
+      "code": "work_state",
+      "value": "opening"
+    },
+    {
+      "code": "percent_state",
+      "value": 0
+    },
+    {
+      "code": "percent_control",
+      "value": 100
+    },
+    {
+      "code": "control_back_mode",
+      "value": "back"
+    },
+    {
+      "code": "border",
+      "value": "up"
+    }
+  ]
+}

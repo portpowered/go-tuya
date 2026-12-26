@@ -1,0 +1,249 @@
+{
+  "category": "sp",
+  "productId": "nzauwyj3mcnjnf35",
+  "functions": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_private",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_umount",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_record",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_stop",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_control",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"0\"]}"
+    },
+    {
+      "code": "motion_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\"]}"
+    },
+    {
+      "code": "motion_tracking",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_area_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_area",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    }
+  ],
+  "status": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_private",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "sd_storge",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "sd_status",
+      "type": "Integer",
+      "values": "{\"min\":1,\"max\":5,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_umount",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_record",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "movement_detect_pic",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_stop",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format_state",
+      "type": "Integer",
+      "values": "{\"min\":-20000,\"max\":200000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "ptz_control",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"0\"]}"
+    },
+    {
+      "code": "motion_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\"]}"
+    },
+    {
+      "code": "motion_tracking",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_area_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_area",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "alarm_message",
+      "type": "String",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "basic_flip",
+      "value": true
+    },
+    {
+      "code": "basic_osd",
+      "value": true
+    },
+    {
+      "code": "basic_private",
+      "value": false
+    },
+    {
+      "code": "motion_sensitivity",
+      "value": 0
+    },
+    {
+      "code": "sd_status",
+      "value": 5
+    },
+    {
+      "code": "sd_format",
+      "value": false
+    },
+    {
+      "code": "sd_umount",
+      "value": false
+    },
+    {
+      "code": "motion_record",
+      "value": false
+    },
+    {
+      "code": "ptz_stop",
+      "value": true
+    },
+    {
+      "code": "sd_format_state",
+      "value": 0
+    },
+    {
+      "code": "ptz_control",
+      "value": 3
+    },
+    {
+      "code": "motion_switch",
+      "value": false
+    },
+    {
+      "code": "record_switch",
+      "value": true
+    },
+    {
+      "code": "record_mode",
+      "value": 1
+    },
+    {
+      "code": "motion_tracking",
+      "value": false
+    },
+    {
+      "code": "motion_area_switch",
+      "value": true
+    }
+  ]
+}

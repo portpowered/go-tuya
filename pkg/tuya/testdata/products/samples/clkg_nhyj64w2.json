@@ -1,0 +1,80 @@
+{
+  "category": "clkg",
+  "productId": "nhyj64w2",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":10,\"scale\":0}"
+    },
+    {
+      "code": "cur_calibration",
+      "type": "Enum",
+      "values": "{\"range\":[\"start\",\"end\"]}"
+    },
+    {
+      "code": "switch_backlight",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":10,\"scale\":0}"
+    },
+    {
+      "code": "cur_calibration",
+      "type": "Enum",
+      "values": "{\"range\":[\"start\",\"end\"]}"
+    },
+    {
+      "code": "switch_backlight",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "stop"
+    },
+    {
+      "code": "percent_control",
+      "value": 100
+    },
+    {
+      "code": "cur_calibration",
+      "value": "end"
+    },
+    {
+      "code": "switch_backlight",
+      "value": true
+    },
+    {
+      "code": "control_back_mode",
+      "value": "forward"
+    }
+  ]
+}

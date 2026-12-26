@@ -1,0 +1,79 @@
+{
+  "category": "cl",
+  "productId": "cpbo62rn",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\",\"continue\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"morning\",\"night\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\",\"continue\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "percent_state",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"morning\",\"night\"]}"
+    },
+    {
+      "code": "fault",
+      "type": "Bitmap",
+      "values": "{\"label\":[\"motor_fault\"]}"
+    },
+    {
+      "code": "battery_percentage",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "stop"
+    },
+    {
+      "code": "percent_control",
+      "value": 63
+    },
+    {
+      "code": "percent_state",
+      "value": 64
+    },
+    {
+      "code": "mode",
+      "value": "morning"
+    },
+    {
+      "code": "fault",
+      "value": 0
+    },
+    {
+      "code": "battery_percentage",
+      "value": 100
+    }
+  ]
+}

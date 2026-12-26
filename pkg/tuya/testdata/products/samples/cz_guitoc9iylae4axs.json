@@ -1,0 +1,205 @@
+{
+  "category": "cz",
+  "productId": "guitoc9iylae4axs",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "relay_status",
+      "type": "Enum",
+      "values": "{\"range\":[\"power_off\",\"power_on\",\"last\"]}"
+    },
+    {
+      "code": "overcharge_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "light_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"relay\",\"pos\",\"none\"]}"
+    },
+    {
+      "code": "child_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "cycle_time",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "random_time",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "switch_inching",
+      "type": "String",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "add_ele",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":50000,\"step\":100,\"scale\":3}"
+    },
+    {
+      "code": "cur_current",
+      "type": "Integer",
+      "values": "{\"unit\":\"mA\",\"min\":0,\"max\":30000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "cur_power",
+      "type": "Integer",
+      "values": "{\"unit\":\"W\",\"min\":0,\"max\":80000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "cur_voltage",
+      "type": "Integer",
+      "values": "{\"unit\":\"V\",\"min\":0,\"max\":5000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "voltage_coe",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "electric_coe",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "power_coe",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "electricity_coe",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "fault",
+      "type": "Bitmap",
+      "values": "{\"label\":[\"ov_cr\",\"ov_vol\",\"ov_pwr\",\"ls_cr\",\"ls_vol\",\"ls_pow\"]}"
+    },
+    {
+      "code": "relay_status",
+      "type": "Enum",
+      "values": "{\"range\":[\"power_off\",\"power_on\",\"last\"]}"
+    },
+    {
+      "code": "overcharge_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "light_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"relay\",\"pos\",\"none\"]}"
+    },
+    {
+      "code": "child_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "cycle_time",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "random_time",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "switch_inching",
+      "type": "String",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": true
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    },
+    {
+      "code": "add_ele",
+      "value": 84
+    },
+    {
+      "code": "cur_current",
+      "value": 304
+    },
+    {
+      "code": "cur_power",
+      "value": 54
+    },
+    {
+      "code": "cur_voltage",
+      "value": 2240
+    },
+    {
+      "code": "voltage_coe",
+      "value": 0
+    },
+    {
+      "code": "electric_coe",
+      "value": 0
+    },
+    {
+      "code": "power_coe",
+      "value": 0
+    },
+    {
+      "code": "electricity_coe",
+      "value": 0
+    },
+    {
+      "code": "fault",
+      "value": 0
+    },
+    {
+      "code": "relay_status",
+      "value": "power_off"
+    },
+    {
+      "code": "overcharge_switch",
+      "value": false
+    },
+    {
+      "code": "light_mode",
+      "value": "relay"
+    },
+    {
+      "code": "child_lock",
+      "value": false
+    }
+  ]
+}

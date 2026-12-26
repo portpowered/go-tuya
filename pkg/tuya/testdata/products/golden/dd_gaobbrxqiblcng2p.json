@@ -1,0 +1,25 @@
+{
+  "capabilities": [],
+  "commands": [
+    {
+      "type": "power",
+      "code": "switch_led",
+      "value": true
+    },
+    {
+      "type": "power",
+      "code": "switch_led",
+      "value": false
+    },
+    {
+      "type": "brightness",
+      "code": "bright_value",
+      "value": 400
+    },
+    {
+      "type": "color",
+      "code": "colour_data",
+      "value": "007801f40320"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "category": "sp",
+  "productId": "drezasavompxpcgm",
+  "functions": [
+    {
+      "code": "basic_indicator",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "basic_nightvision",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "decibel_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "decibel_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "basic_indicator",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "basic_nightvision",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "sd_storge",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "sd_status",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":1,\"max\":5,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "movement_detect_pic",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format_state",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":-20000,\"max\":20000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "motion_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "decibel_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "decibel_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "decibel_upload",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "basic_indicator",
+      "value": true
+    },
+    {
+      "code": "basic_flip",
+      "value": false
+    },
+    {
+      "code": "basic_osd",
+      "value": false
+    },
+    {
+      "code": "motion_sensitivity",
+      "value": 0
+    },
+    {
+      "code": "basic_nightvision",
+      "value": 0
+    },
+    {
+      "code": "sd_status",
+      "value": 5
+    },
+    {
+      "code": "sd_format",
+      "value": false
+    },
+    {
+      "code": "sd_format_state",
+      "value": -20000
+    },
+    {
+      "code": "motion_switch",
+      "value": true
+    },
+    {
+      "code": "decibel_switch",
+      "value": false
+    },
+    {
+      "code": "decibel_sensitivity",
+      "value": 0
+    },
+    {
+      "code": "decibel_upload",
+      "value": 1696802404
+    },
+    {
+      "code": "record_switch",
+      "value": false
+    },
+    {
+      "code": "record_mode",
+      "value": 1
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "category": "jtmspro",
+  "productId": "xqeob8h6",
+  "functions": [
+    {
+      "code": "unlock_method_create",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_method_delete",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_method_modify",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "lock_record",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "message",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "automatic_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_switch",
+      "type": "Enum",
+      "values": "{\"range\":[\"single_unlock\",\"finger_card\"]}"
+    },
+    {
+      "code": "auto_lock_time",
+      "type": "Integer",
+      "values": "{\"min\":1,\"max\":1800,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "rtc_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "manual_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "synch_method",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_no_dp_key",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "record",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "check_code_set",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "ble_unlock_check",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_pd_setkey_check",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_ble_ibeacon",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":999,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "ibeacon_scan_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"always\",\"5min\",\"10min\",\"20min\",\"40min\",\"60min\",\"90min\",\"120min\"]}"
+    },
+    {
+      "code": "rssi_sensitivity_level",
+      "type": "Enum",
+      "values": "{\"range\":[\"inactive\",\"90db\",\"80db\",\"70db\",\"60db\",\"50db\",\"40db\",\"30db\",\"20db\"]}"
+    },
+    {
+      "code": "ibeacon_switch",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "unlock_method_create",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_method_delete",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_method_modify",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "residual_electricity",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "unlock_fingerprint",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":999,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "unlock_card",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":999,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "unlock_key",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":999,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "unlock_ble",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":999,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "lock_record",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "alarm_lock",
+      "type": "Enum",
+      "values": "{\"range\":[\"wrong_finger\",\"wrong_password\",\"wrong_card\",\"wrong_face\",\"tongue_bad\",\"too_hot\",\"unclosed_time\",\"tongue_not_out\",\"pry\",\"key_in\",\"low_battery\",\"power_off\",\"shock\",\"defense\"]}"
+    },
+    {
+      "code": "hijack",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "doorbell",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "message",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "automatic_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_switch",
+      "type": "Enum",
+      "values": "{\"range\":[\"single_unlock\",\"finger_card\"]}"
+    },
+    {
+      "code": "auto_lock_time",
+      "type": "Integer",
+      "values": "{\"min\":1,\"max\":1800,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "closed_opened",
+      "type": "Enum",
+      "values": "{\"range\":[\"unknown\",\"open\",\"closed\"]}"
+    },
+    {
+      "code": "rtc_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "manual_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "lock_motor_state",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "synch_method",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_no_dp_key",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_phone_remote",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":999,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "unlock_voice_remote",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":999,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "record",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "check_code_set",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "ble_unlock_check",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_record_check",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_pd_setkey_check",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_double_kit",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_ble_ibeacon",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":999,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "ibeacon_scan_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"always\",\"5min\",\"10min\",\"20min\",\"40min\",\"60min\",\"90min\",\"120min\"]}"
+    },
+    {
+      "code": "rssi_sensitivity_level",
+      "type": "Enum",
+      "values": "{\"range\":[\"inactive\",\"90db\",\"80db\",\"70db\",\"60db\",\"50db\",\"40db\",\"30db\",\"20db\"]}"
+    },
+    {
+      "code": "ibeacon_switch",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "residual_electricity",
+      "value": 99
+    },
+    {
+      "code": "unlock_fingerprint",
+      "value": 1
+    },
+    {
+      "code": "unlock_card",
+      "value": 0
+    },
+    {
+      "code": "unlock_key",
+      "value": 0
+    },
+    {
+      "code": "unlock_ble",
+      "value": 1
+    },
+    {
+      "code": "alarm_lock",
+      "value": "wrong_finger"
+    },
+    {
+      "code": "hijack",
+      "value": false
+    },
+    {
+      "code": "doorbell",
+      "value": false
+    },
+    {
+      "code": "message",
+      "value": false
+    },
+    {
+      "code": "automatic_lock",
+      "value": true
+    },
+    {
+      "code": "unlock_switch",
+      "value": "single_unlock"
+    },
+    {
+      "code": "auto_lock_time",
+      "value": 3
+    },
+    {
+      "code": "closed_opened",
+      "value": "unknown"
+    },
+    {
+      "code": "rtc_lock",
+      "value": false
+    },
+    {
+      "code": "manual_lock",
+      "value": true
+    },
+    {
+      "code": "lock_motor_state",
+      "value": false
+    },
+    {
+      "code": "unlock_phone_remote",
+      "value": 1
+    },
+    {
+      "code": "unlock_voice_remote",
+      "value": 0
+    },
+    {
+      "code": "unlock_ble_ibeacon",
+      "value": 0
+    },
+    {
+      "code": "ibeacon_scan_mode",
+      "value": "always"
+    },
+    {
+      "code": "rssi_sensitivity_level",
+      "value": "inactive"
+    },
+    {
+      "code": "ibeacon_switch",
+      "value": false
+    }
+  ]
+}

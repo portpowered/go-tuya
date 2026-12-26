@@ -1,0 +1,171 @@
+{
+  "category": "sp",
+  "productId": "ehzbfjrau5lbph4o",
+  "functions": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "wireless_lowpower",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "wireless_awake",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "pir_switch",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "basic_anti_flicker",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "ipc_work_mode",
+      "type": "Enum",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_storge",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "sd_status",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "movement_detect_pic",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format_state",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "doorbell_active",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "wireless_electricity",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "wireless_powermode",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "wireless_lowpower",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "wireless_awake",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "pir_switch",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "doorbell_pic",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "alarm_message",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "basic_anti_flicker",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "ipc_work_mode",
+      "type": "Enum",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "basic_flip",
+      "value": false
+    },
+    {
+      "code": "basic_osd",
+      "value": false
+    },
+    {
+      "code": "sd_status",
+      "value": 5
+    },
+    {
+      "code": "sd_format_state",
+      "value": 0
+    },
+    {
+      "code": "wireless_electricity",
+      "value": 100
+    },
+    {
+      "code": "wireless_powermode",
+      "value": "1"
+    },
+    {
+      "code": "pir_switch",
+      "value": "1"
+    },
+    {
+      "code": "basic_anti_flicker",
+      "value": "1"
+    },
+    {
+      "code": "ipc_work_mode",
+      "value": "0"
+    }
+  ]
+}

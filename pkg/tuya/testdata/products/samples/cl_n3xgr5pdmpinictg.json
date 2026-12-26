@@ -1,0 +1,24 @@
+{
+  "category": "cl",
+  "productId": "n3xgr5pdmpinictg",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "stop"
+    }
+  ]
+}

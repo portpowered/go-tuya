@@ -1,0 +1,52 @@
+{
+  "category": "dj",
+  "productId": "lmnt3uyltk1xffrt",
+  "functions": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "bright_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":25,\"max\":255,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "temp_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "bright_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":25,\"max\":255,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_led",
+      "value": false
+    },
+    {
+      "code": "bright_value",
+      "value": 255
+    },
+    {
+      "code": "temp_value",
+      "value": 255
+    }
+  ]
+}

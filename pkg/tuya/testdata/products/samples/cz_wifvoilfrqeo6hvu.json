@@ -1,0 +1,74 @@
+{
+  "category": "cz",
+  "productId": "wifvoilfrqeo6hvu",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"秒\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"秒\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "add_ele",
+      "type": "Integer",
+      "values": "{\"unit\":\"度\",\"min\":0,\"max\":500000,\"step\":100,\"scale\":0}"
+    },
+    {
+      "code": "cur_current",
+      "type": "Integer",
+      "values": "{\"unit\":\"mA\",\"min\":0,\"max\":30000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "cur_power",
+      "type": "Integer",
+      "values": "{\"unit\":\"W\",\"min\":0,\"max\":50000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "cur_voltage",
+      "type": "Integer",
+      "values": "{\"unit\":\"V\",\"min\":0,\"max\":2500,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": true
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    },
+    {
+      "code": "add_ele",
+      "value": 10
+    },
+    {
+      "code": "cur_current",
+      "value": 0
+    },
+    {
+      "code": "cur_power",
+      "value": 0
+    },
+    {
+      "code": "cur_voltage",
+      "value": 2346
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "category": "cz",
+  "productId": "y4jnobxh",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": false
+    }
+  ]
+}

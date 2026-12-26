@@ -1,0 +1,5 @@
+{
+  "capabilities": [],
+  "error": "failed to convert va_humidity: invalid humidity value: 618 (must be 0-100)",
+  "commands": []
+}

@@ -1,0 +1,27 @@
+{
+  "category": "mcs",
+  "productId": "hx5ztlztij4yxxvg",
+  "functions": [],
+  "status": [
+    {
+      "code": "doorcontact_state",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "battery_state",
+      "type": "Enum",
+      "values": "{\"range\":[\"low\",\"middle\",\"high\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "doorcontact_state",
+      "value": false
+    },
+    {
+      "code": "battery_state",
+      "value": "high"
+    }
+  ]
+}
