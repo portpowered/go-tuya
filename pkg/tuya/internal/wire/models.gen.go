@@ -235,6 +235,28 @@ type DeviceRecord struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
+// DeviceRoomEnvelope Tuya response envelope observed by the library. Unspecified envelope fields are retained.
+type DeviceRoomEnvelope struct {
+	// Code Provider response code when present.
+	Code *int `json:"code,omitempty"`
+
+	// Msg Provider response message when present.
+	Msg *string `json:"msg,omitempty"`
+
+	// Result Room fields read by the Tuya device sharing SDK 0.2.15.
+	Result *RoomRecord `json:"result,omitempty"`
+
+	// Success Whether the operation succeeded, when present.
+	Success *bool `json:"success,omitempty"`
+
+	// T Provider response timestamp when present.
+	T *int64 `json:"t,omitempty"`
+
+	// Tid Provider trace identifier when present.
+	Tid                  *string                `json:"tid,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
 // DeviceSpecification Specification result consumed by the library; category-specific fields are open.
 type DeviceSpecification struct {
 	Category             *string                  `json:"category,omitempty"`
@@ -772,6 +794,17 @@ type RefreshedTokenResult struct {
 	ExpireTime           *int64                 `json:"expireTime,omitempty"`
 	RefreshToken         *string                `json:"refreshToken,omitempty"`
 	Uid                  *string                `json:"uid,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RoomRecord Room fields read by the Tuya device sharing SDK 0.2.15.
+type RoomRecord struct {
+	// DisplayOrder Position of the room in the home when present.
+	DisplayOrder *int `json:"displayOrder,omitempty"`
+
+	// Id Room identifier. The SDK converts it to text, so its wire type is not known.
+	Id                   interface{}            `json:"id,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
@@ -2471,6 +2504,149 @@ func (a DeviceRecord) MarshalJSON() ([]byte, error) {
 		object["uuid"], err = json.Marshal(a.Uuid)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'uuid': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for DeviceRoomEnvelope. Returns the specified
+// element and whether it was found
+func (a DeviceRoomEnvelope) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for DeviceRoomEnvelope
+func (a *DeviceRoomEnvelope) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for DeviceRoomEnvelope to handle AdditionalProperties
+func (a *DeviceRoomEnvelope) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["code"]; found {
+		err = json.Unmarshal(raw, &a.Code)
+		if err != nil {
+			return fmt.Errorf("error reading 'code': %w", err)
+		}
+		delete(object, "code")
+	}
+
+	if raw, found := object["msg"]; found {
+		err = json.Unmarshal(raw, &a.Msg)
+		if err != nil {
+			return fmt.Errorf("error reading 'msg': %w", err)
+		}
+		delete(object, "msg")
+	}
+
+	if raw, found := object["result"]; found {
+		err = json.Unmarshal(raw, &a.Result)
+		if err != nil {
+			return fmt.Errorf("error reading 'result': %w", err)
+		}
+		delete(object, "result")
+	}
+
+	if raw, found := object["success"]; found {
+		err = json.Unmarshal(raw, &a.Success)
+		if err != nil {
+			return fmt.Errorf("error reading 'success': %w", err)
+		}
+		delete(object, "success")
+	}
+
+	if raw, found := object["t"]; found {
+		err = json.Unmarshal(raw, &a.T)
+		if err != nil {
+			return fmt.Errorf("error reading 't': %w", err)
+		}
+		delete(object, "t")
+	}
+
+	if raw, found := object["tid"]; found {
+		err = json.Unmarshal(raw, &a.Tid)
+		if err != nil {
+			return fmt.Errorf("error reading 'tid': %w", err)
+		}
+		delete(object, "tid")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for DeviceRoomEnvelope to handle AdditionalProperties
+func (a DeviceRoomEnvelope) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Code != nil {
+		object["code"], err = json.Marshal(a.Code)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'code': %w", err)
+		}
+	}
+
+	if a.Msg != nil {
+		object["msg"], err = json.Marshal(a.Msg)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'msg': %w", err)
+		}
+	}
+
+	if a.Result != nil {
+		object["result"], err = json.Marshal(a.Result)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'result': %w", err)
+		}
+	}
+
+	if a.Success != nil {
+		object["success"], err = json.Marshal(a.Success)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'success': %w", err)
+		}
+	}
+
+	if a.T != nil {
+		object["t"], err = json.Marshal(a.T)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 't': %w", err)
+		}
+	}
+
+	if a.Tid != nil {
+		object["tid"], err = json.Marshal(a.Tid)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tid': %w", err)
 		}
 	}
 
@@ -7161,6 +7337,102 @@ func (a RefreshedTokenResult) MarshalJSON() ([]byte, error) {
 		object["uid"], err = json.Marshal(a.Uid)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'uid': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RoomRecord. Returns the specified
+// element and whether it was found
+func (a RoomRecord) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RoomRecord
+func (a *RoomRecord) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RoomRecord to handle AdditionalProperties
+func (a *RoomRecord) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["displayOrder"]; found {
+		err = json.Unmarshal(raw, &a.DisplayOrder)
+		if err != nil {
+			return fmt.Errorf("error reading 'displayOrder': %w", err)
+		}
+		delete(object, "displayOrder")
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.Id)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["name"]; found {
+		err = json.Unmarshal(raw, &a.Name)
+		if err != nil {
+			return fmt.Errorf("error reading 'name': %w", err)
+		}
+		delete(object, "name")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RoomRecord to handle AdditionalProperties
+func (a RoomRecord) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.DisplayOrder != nil {
+		object["displayOrder"], err = json.Marshal(a.DisplayOrder)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'displayOrder': %w", err)
+		}
+	}
+
+	object["id"], err = json.Marshal(a.Id)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	if a.Name != nil {
+		object["name"], err = json.Marshal(a.Name)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'name': %w", err)
 		}
 	}
 

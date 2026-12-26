@@ -80,6 +80,14 @@ type Home struct {
 	UpdateTime int64  `json:"update_time"`
 }
 
+// Room is a room of a home, as its owner set it up in the Tuya Smart or Smart Life app.
+type Room struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	// DisplayOrder is the position of the room in the app, or 0 when Tuya does not report one.
+	DisplayOrder int `json:"display_order"`
+}
+
 // Device represents a smart device returned by the Tuya API.
 type Device struct {
 	ID          string `json:"id"`
@@ -946,6 +954,23 @@ type QueryHomesResponse struct {
 	Message string `json:"message,omitempty"`
 }
 
+// QueryDeviceRoomRequest asks for the room a device is in.
+type QueryDeviceRoomRequest struct {
+	Request
+
+	DeviceID string `json:"device_id"`
+}
+
+// GetRequest returns the underlying Request for the QueryDeviceRoomRequest.
+func (r *QueryDeviceRoomRequest) GetRequest() Request {
+	return r.Request
+}
+
+// QueryDeviceRoomResponse holds the room of a device. Room is nil for a device in no room.
+type QueryDeviceRoomResponse struct {
+	Room *Room `json:"room"`
+}
+
 // CustomerApi Request/Response types
 
 // CustomerAPIRequest represents a request to the customer API.
@@ -1046,6 +1071,7 @@ var _ OperationRequest = (*ValidateLoginCodeRequest)(nil)
 var _ OperationRequest = (*QueryDevicesByHomeRequest)(nil)
 var _ OperationRequest = (*QueryDevicesByIDsRequest)(nil)
 var _ OperationRequest = (*QueryHomesRequest)(nil)
+var _ OperationRequest = (*QueryDeviceRoomRequest)(nil)
 var _ OperationRequest = (*QueryScenesRequest)(nil)
 var _ OperationRequest = (*TriggerSceneRequest)(nil)
 var _ OperationRequest = (*SendCommandsRequest)(nil)

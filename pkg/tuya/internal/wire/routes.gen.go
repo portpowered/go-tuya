@@ -38,6 +38,8 @@ const (
 	MethodListDeviceUsers          = "GET"
 	RouteListMultiOutletNames      = "/v1.0/devices/%s/multiple-names"
 	MethodListMultiOutletNames     = "GET"
+	RouteQueryDeviceRoom           = "/v1.0/m/thing/ha/%s/room"
+	MethodQueryDeviceRoom          = "GET"
 	RouteQueryDeviceSpecification  = "/v1.1/m/life/%s/specifications"
 	MethodQueryDeviceSpecification = "GET"
 	RouteQueryDeviceStatus         = "/v1.0/m/life/devices/%s/status"
@@ -112,6 +114,9 @@ func OperationListDeviceUsers() Operation {
 func OperationListMultiOutletNames() Operation {
 	return Operation{Method: MethodListMultiOutletNames, Path: RouteListMultiOutletNames}
 }
+func OperationQueryDeviceRoom() Operation {
+	return Operation{Method: MethodQueryDeviceRoom, Path: RouteQueryDeviceRoom}
+}
 func OperationQueryDeviceSpecification() Operation {
 	return Operation{Method: MethodQueryDeviceSpecification, Path: RouteQueryDeviceSpecification}
 }
@@ -173,6 +178,7 @@ var knownOperations = []Operation{
 	OperationGetSubDevices(),
 	OperationListDeviceUsers(),
 	OperationListMultiOutletNames(),
+	OperationQueryDeviceRoom(),
 	OperationQueryDeviceSpecification(),
 	OperationQueryDeviceStatus(),
 	OperationQueryDevicesByIDs(),

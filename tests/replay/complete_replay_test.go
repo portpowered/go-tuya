@@ -229,6 +229,14 @@ func TestRemainingOperationsPairedReplay(t *testing.T) {
 
 			return wrapReplayOperationError(e)
 		}},
+		{"queryDeviceRoom", func() error {
+			v, e := session.HomeService.QueryDeviceRoom(ctx, tuya.QueryDeviceRoomRequest{DeviceID: completeReplayFixtureDevice1})
+			if e == nil && (v.Room == nil || *v.Room != tuya.Room{ID: "3001", Name: "Kitchen", DisplayOrder: 1}) {
+				return errReplayTestRoomFailed
+			}
+
+			return wrapReplayOperationError(e)
+		}},
 		{"getFactoryInfos", func() error {
 			_, e := session.DevicesService.QueryDeviceFactoryInfos(ctx, tuya.QueryDeviceFactoryInfosRequest{DeviceIDs: []string{completeReplayFixtureDevice1}})
 

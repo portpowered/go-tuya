@@ -34,7 +34,7 @@ import "github.com/portpowered/go-tuya/pkg/tuya"
 ## Supported surface
 
 - QR-code login, login validation, and token refresh.
-- Query homes, devices, device status, specifications, details, logs, and
+- Query homes, devices, the room of a device, device status, specifications, details, logs, and
   factory information. Update device names and functions; send device
   commands; manage device users and multi-outlet names; delete or reset
   devices; and query sub-devices.
