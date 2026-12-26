@@ -42,7 +42,7 @@ import "github.com/portpowered/go-tuya/pkg/tuya"
   queue. Parse protocol 4 device-state events and protocol 20 management
   events.
 - Allocate the address of a camera's live stream (RTSP, RTMP, HLS or FLV). An
-  address holds credentials and opens one stream.
+  address holds credentials. Ask for a new one for each stream.
 - Convert selected device status codes to local capability values with
   `DeviceCapabilityMap`. The mapping table is intentionally limited to the
   categories and codes listed by `GetSupportedCategories` and

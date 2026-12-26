@@ -1117,7 +1117,7 @@ paths:
           type: string
       responses:
         '200':
-          description: Successful response envelope. The address holds credentials and opens one stream.
+          description: Successful response envelope. The address holds credentials.
           content:
             application/json:
               schema:

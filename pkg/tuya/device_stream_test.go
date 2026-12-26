@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/portpowered/go-tuya/pkg/tuya"
@@ -72,11 +73,14 @@ func TestGetDeviceStreamAllocateFailures(t *testing.T) {
 	tests := map[string]struct {
 		body string
 		kind tuya.ErrorKind
+		code string
 	}{
-		"camera asleep":    {`{"success":false,"code":-9999999,"msg":"Remote api run unknown failed"}`, tuya.ErrorProvider},
-		"no result":        {`{"success":true}`, tuya.ErrorProtocol},
-		"empty address":    {`{"success":true,"result":{"url":""}}`, tuya.ErrorProtocol},
-		"result is no map": {`{"success":true,"result":[]}`, tuya.ErrorProtocol},
+		"camera asleep":    {`{"success":false,"code":-9999999,"msg":"Remote api run unknown failed"}`, tuya.ErrorProvider, "-9999999"},
+		"no result":        {`{"success":true}`, tuya.ErrorProtocol, ""},
+		"empty address":    {`{"success":true,"result":{"url":""}}`, tuya.ErrorProtocol, ""},
+		"result is no map": {`{"success":true,"result":[]}`, tuya.ErrorProtocol, ""},
+		"refused with address": {`{"success":false,"code":1106,"msg":"rtsps://stream.example.invalid","result":{"url":"rtsps://stream.example.invalid"}}`,
+			tuya.ErrorProvider, "1106"},
 	}
 	for name, test := range tests {
 		t.Run(name, func(t *testing.T) {
@@ -87,6 +91,15 @@ func TestGetDeviceStreamAllocateFailures(t *testing.T) {
 			var failure *tuya.ClientError
 			if !errors.As(err, &failure) || failure.Kind != test.kind {
 				t.Fatalf("error = %v, want kind %v", err, test.kind)
+			}
+
+			var refusal *tuya.APIError
+			if test.code != "" && (!errors.As(err, &refusal) || refusal.ProviderCode() != test.code) {
+				t.Fatalf("error = %v, want code %s", err, test.code)
+			}
+
+			if strings.Contains(err.Error(), "stream.example.invalid") {
+				t.Fatal("the error text contains the stream address")
 			}
 		})
 	}

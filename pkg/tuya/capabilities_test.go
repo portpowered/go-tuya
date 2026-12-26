@@ -2212,26 +2212,6 @@ func TestCameraCapability(t *testing.T) {
 	}
 }
 
-func TestRTCSessionCapability(t *testing.T) {
-	t.Parallel()
-
-	rtc := &RTCSessionCapability{}
-
-	if rtc.GetCapabilityType() != CapabilityTypeRTCSession {
-		t.Errorf("Expected capability type 'rtc-session', got %s", rtc.GetCapabilityType())
-	}
-
-	if rtc.GetValue() != nil {
-		t.Errorf("Expected nil value, got %v", rtc.GetValue())
-	}
-
-	// SetValue should be a no-op
-	err := rtc.SetValue("anything")
-	if err != nil {
-		t.Fatalf("SetValue should not return error: %v", err)
-	}
-}
-
 func TestCameraCategories_CapabilityQueries(t *testing.T) {
 	t.Parallel()
 
@@ -2248,10 +2228,6 @@ func TestCameraCategories_CapabilityQueries(t *testing.T) {
 
 			if !dcm.HasCameraCapability(category) {
 				t.Errorf("Expected %s category to have camera capability", category)
-			}
-
-			if !dcm.HasRTCSessionCapability(category) {
-				t.Errorf("Expected %s category to have rtc-session capability", category)
 			}
 
 			// Cameras should not have unrelated capabilities

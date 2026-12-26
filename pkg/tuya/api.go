@@ -324,7 +324,7 @@ func (r *GetDeviceStreamAllocateRequest) GetRequest() Request {
 
 // GetDeviceStreamAllocateResponse holds the address of a camera stream.
 type GetDeviceStreamAllocateResponse struct {
-	// StreamURL contains credentials. It opens one stream soon after it is allocated: ask for a new one each time, and never log it.
+	// StreamURL contains credentials. Ask for a new one for each stream, use it at once, and never log it.
 	StreamURL string `json:"stream_url,omitempty"`
 }
 
