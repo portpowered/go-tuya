@@ -1098,11 +1098,11 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/MessageQueueConfigBody'
-  /v1.0/m/life/ipc/{device_id}/webrtc/session:
+  /v1.0/m/ipc/{device_id}/stream/actions/allocate:
     post:
-      operationId: startRTCSession
-      summary: Start a WebRTC signaling session
-      description: Implementation-derived from go-tuya request encoding and synthetic route tests; not
+      operationId: allocateDeviceStream
+      summary: Allocate a camera stream address
+      description: Implementation-derived from the Tuya device sharing SDK 0.2.15 and synthetic route tests; not
         provider-verified.
         Route illustration only. Use pkg/tuya for signed headers and encrypted query/body data. See https://portpowered.github.io/go-tuya/docs/guides/schema/.
       tags:
@@ -1117,11 +1117,11 @@ paths:
           type: string
       responses:
         '200':
-          description: Successful response envelope.
+          description: Successful response envelope. The address holds credentials and opens one stream.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RTCSessionEnvelope'
+                $ref: '#/components/schemas/DeviceStreamEnvelope'
         default:
           description: Error envelope varies by provider route.
           content:
@@ -1133,43 +1133,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RTCOfferBody'
-  /v1.0/m/life/ipc/{device_id}/webrtc/session/{session_id}:
-    delete:
-      operationId: stopRTCSession
-      summary: Stop a WebRTC signaling session
-      description: Implementation-derived from go-tuya request encoding and synthetic route tests; not
-        provider-verified.
-        Route illustration only. Use pkg/tuya for signed headers and encrypted query/body data. See https://portpowered.github.io/go-tuya/docs/guides/schema/.
-      tags:
-      - Tuya private routes
-      x-go-tuya-evidence: implementation-derived
-      parameters:
-      - name: device_id
-        in: path
-        required: true
-        description: Camera device ID.
-        schema:
-          type: string
-      - name: session_id
-        in: path
-        required: true
-        description: Session ID returned when the session started.
-        schema:
-          type: string
-      responses:
-        '200':
-          description: Successful response envelope.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BooleanResultEnvelope'
-        default:
-          description: Error envelope varies by provider route.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/TuyaErrorEnvelope'
+              $ref: '#/components/schemas/DeviceStreamBody'
 components:
   schemas:
     DeviceListEnvelope:
@@ -1586,15 +1550,14 @@ components:
           format: int64
         uid:
           type: string
-    RTCSessionResult:
+    DeviceStreamResult:
       type: object
-      description: WebRTC signaling response fields consumed by the library.
+      description: Stream allocation fields consumed by the library.
       additionalProperties: true
       properties:
-        session_id:
+        url:
           type: string
-        sdp:
-          type: string
+          description: Stream address with its credentials.
     DeviceUserBody:
       type: object
       description: Fields sent by AddDeviceUser and UpdateDeviceUser.
@@ -1666,19 +1629,19 @@ components:
           type: string
       required:
       - linkId
-    RTCOfferBody:
+    DeviceStreamBody:
       type: object
-      description: WebRTC offer payload sent to Tuya signaling.
+      description: Kind of stream address to allocate.
       additionalProperties: true
       properties:
-        sdp:
-          type: string
         type:
           type: string
           enum:
-          - offer
+          - flv
+          - hls
+          - rtmp
+          - rtsp
       required:
-      - sdp
       - type
     DeviceDetailsEnvelope:
       type: object
@@ -2143,7 +2106,7 @@ components:
           description: Provider trace identifier when present.
         result:
           $ref: '#/components/schemas/RefreshedTokenResult'
-    RTCSessionEnvelope:
+    DeviceStreamEnvelope:
       type: object
       description: Tuya response envelope observed by the library. Unspecified envelope fields are retained.
       additionalProperties: true
@@ -2165,7 +2128,7 @@ components:
           type: string
           description: Provider trace identifier when present.
         result:
-          $ref: '#/components/schemas/RTCSessionResult'
+          $ref: '#/components/schemas/DeviceStreamResult'
     RawSharingMessage:
       type: object
       description: Implementation-derived MQTT message envelope consumed by pkg/tuya. It is aligned with

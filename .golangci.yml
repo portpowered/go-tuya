@@ -16,10 +16,6 @@ linters:
       - path: pkg/tuya/capabilities_test\.go
         text: "is missing fields?"
         linters: [exhaustruct, exhaustruct_v5]
-      # client_rtc_test.go supplies only the RTC offer/answer fields under test.
-      - path: pkg/tuya/client_rtc_test\.go
-        text: "is missing fields?"
-        linters: [exhaustruct, exhaustruct_v5]
       # client_test.go uses partial request and response values for transport seams.
       - path: pkg/tuya/client_test\.go
         text: "is missing fields?"
@@ -93,10 +89,6 @@ linters:
         linters: [testpackage]
       # Capability conversion tests inspect the private conversion state.
       - path: pkg/tuya/capabilities_test\.go
-        text: "package should be `tuya_test` instead of `tuya`"
-        linters: [testpackage]
-      # RTC lifecycle tests inspect session and stream internals.
-      - path: pkg/tuya/client_rtc_test\.go
         text: "package should be `tuya_test` instead of `tuya`"
         linters: [testpackage]
       # Client option and transport tests inspect package-private setup state.

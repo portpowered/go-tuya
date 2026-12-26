@@ -27,15 +27,12 @@ func TestNewClientAppliesOptionsAndCreatesAccountSessions(t *testing.T) {
 
 	var mqttFactory MQTTClientFactory = func(*mqtt.ClientOptions) mqtt.Client { return nil }
 
-	rtcSignaling := &recordingRTCSignaling{}
-
 	client, err := NewClient(
 		WithHTTPClient(httpClient),
 		WithClientID(clientFixtureSyntheticClientID),
 		WithAuthenticationURL("https://auth.example.test/"),
 		WithCloudAPIURL("https://cloud.example.test/"),
 		WithMQTTClientFactory(mqttFactory),
-		WithRTCSignaling(rtcSignaling),
 	)
 	if err != nil {
 		t.Fatalf("NewClient() error = %v", err)
@@ -64,10 +61,6 @@ func TestNewClientAppliesOptionsAndCreatesAccountSessions(t *testing.T) {
 
 	if first.CloudAPIURL != "https://cloud.example.test" {
 		t.Errorf("CloudAPIURL = %q, want trimmed URL", first.CloudAPIURL)
-	}
-
-	if first.rtcSignaling != rtcSignaling {
-		t.Fatal("session did not use configured RTC signaling client")
 	}
 
 	if first.MessageQueue == second.MessageQueue || first.MessageQueue.State == second.MessageQueue.State {
@@ -103,7 +96,7 @@ func TestNewClientDefaults(t *testing.T) {
 	}
 
 	session := client.NewSession(Tokens{})
-	if session.HTTPClient == nil || session.mqttClientFactory == nil || session.rtcSignaling == nil {
+	if session.HTTPClient == nil || session.mqttClientFactory == nil {
 		t.Fatal("default network edges were not initialized")
 	}
 
@@ -148,7 +141,6 @@ func TestNewClientRejectsInvalidOptions(t *testing.T) {
 		{name: "non HTTP cloud URL", option: WithCloudAPIURL("mqtt://cloud.example.test")},
 		{name: "unsupported region", option: WithRegion(Region("not-a-region"))},
 		{name: "nil MQTT factory", option: WithMQTTClientFactory(nil)},
-		{name: "nil RTC signaling", option: WithRTCSignaling(nil)},
 		{name: "custom option error", option: func(*clientOptions) error { return errTestSyntheticOption }},
 	}
 	for _, test := range tests {
@@ -241,59 +233,6 @@ type roundTripFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripFunc) RoundTrip(request *http.Request) (*http.Response, error) {
 	return f(request)
-}
-
-type recordingRTCSignaling struct {
-	startRequest StartRTCStreamRequest
-	stopRequest  StopRTCStreamRequest
-}
-
-func (s *recordingRTCSignaling) Start(_ context.Context, request StartRTCStreamRequest) (RTCSessionInfo, error) {
-	s.startRequest = request
-
-	return RTCSessionInfo{SessionID: "synthetic-rtc-session", SDPAnswer: "synthetic-sdp-answer"}, nil
-}
-
-func (s *recordingRTCSignaling) Stop(_ context.Context, request StopRTCStreamRequest) error {
-	s.stopRequest = request
-
-	return nil
-}
-
-func TestRTCSignalingCanBeReplaced(t *testing.T) {
-	t.Parallel()
-
-	signaling := &recordingRTCSignaling{}
-
-	client, err := NewClient(WithRTCSignaling(signaling))
-	if err != nil {
-		t.Fatalf("NewClient() error = %v", err)
-	}
-
-	session := client.NewSession(Tokens{})
-	startRequest := StartRTCStreamRequest{DeviceID: "synthetic-camera", SDPOffer: "synthetic-sdp-offer"}
-
-	stream, err := session.StartRTCStream(context.Background(), startRequest)
-	if err != nil {
-		t.Fatalf("StartRTCStream() error = %v", err)
-	}
-
-	if stream.GetSessionID() != "synthetic-rtc-session" || stream.GetSDPAnswer() != "synthetic-sdp-answer" {
-		t.Fatalf("stream does not reflect injected RTC session: id=%q answer=%q", stream.GetSessionID(), stream.GetSDPAnswer())
-	}
-
-	if signaling.startRequest.DeviceID != startRequest.DeviceID || signaling.startRequest.SDPOffer != startRequest.SDPOffer {
-		t.Errorf("injected signaling received request %+v, want %+v", signaling.startRequest, startRequest)
-	}
-
-	stopRequest := StopRTCStreamRequest{DeviceID: startRequest.DeviceID, SessionID: stream.GetSessionID()}
-	if err := session.StopRTCStream(context.Background(), stopRequest); err != nil {
-		t.Fatalf("StopRTCStream() error = %v", err)
-	}
-
-	if signaling.stopRequest != stopRequest {
-		t.Errorf("injected signaling received stop request %+v, want %+v", signaling.stopRequest, stopRequest)
-	}
 }
 
 func TestMQTTClientFactoryCanBeReplaced(t *testing.T) {

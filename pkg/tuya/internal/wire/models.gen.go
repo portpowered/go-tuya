@@ -8,15 +8,24 @@ import (
 	"fmt"
 )
 
-// Defines values for RTCOfferBodyType.
+// Defines values for DeviceStreamBodyType.
 const (
-	Offer RTCOfferBodyType = "offer"
+	Flv  DeviceStreamBodyType = "flv"
+	Hls  DeviceStreamBodyType = "hls"
+	Rtmp DeviceStreamBodyType = "rtmp"
+	Rtsp DeviceStreamBodyType = "rtsp"
 )
 
-// Valid indicates whether the value is a known member of the RTCOfferBodyType enum.
-func (e RTCOfferBodyType) Valid() bool {
+// Valid indicates whether the value is a known member of the DeviceStreamBodyType enum.
+func (e DeviceStreamBodyType) Valid() bool {
 	switch e {
-	case Offer:
+	case Flv:
+		return true
+	case Hls:
+		return true
+	case Rtmp:
+		return true
+	case Rtsp:
 		return true
 	default:
 		return false
@@ -335,6 +344,44 @@ type DeviceStatusMapping struct {
 type DeviceStatusResult struct {
 	Category             *string                `json:"category,omitempty"`
 	DpStatusRelationDTOS *[]DeviceStatusMapping `json:"dpStatusRelationDTOS,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// DeviceStreamBody Kind of stream address to allocate.
+type DeviceStreamBody struct {
+	Type                 DeviceStreamBodyType   `json:"type"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// DeviceStreamBodyType defines model for DeviceStreamBody.Type.
+type DeviceStreamBodyType string
+
+// DeviceStreamEnvelope Tuya response envelope observed by the library. Unspecified envelope fields are retained.
+type DeviceStreamEnvelope struct {
+	// Code Provider response code when present.
+	Code *int `json:"code,omitempty"`
+
+	// Msg Provider response message when present.
+	Msg *string `json:"msg,omitempty"`
+
+	// Result Stream allocation fields consumed by the library.
+	Result *DeviceStreamResult `json:"result,omitempty"`
+
+	// Success Whether the operation succeeded, when present.
+	Success *bool `json:"success,omitempty"`
+
+	// T Provider response timestamp when present.
+	T *int64 `json:"t,omitempty"`
+
+	// Tid Provider trace identifier when present.
+	Tid                  *string                `json:"tid,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// DeviceStreamResult Stream allocation fields consumed by the library.
+type DeviceStreamResult struct {
+	// Url Stream address with its credentials.
+	Url                  *string                `json:"url,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
@@ -658,45 +705,6 @@ type QRCodeEnvelope struct {
 // QRCodeResult QR login payload observed by the library.
 type QRCodeResult struct {
 	Qrcode               *string                `json:"qrcode,omitempty"`
-	AdditionalProperties map[string]interface{} `json:"-"`
-}
-
-// RTCOfferBody WebRTC offer payload sent to Tuya signaling.
-type RTCOfferBody struct {
-	Sdp                  string                 `json:"sdp"`
-	Type                 RTCOfferBodyType       `json:"type"`
-	AdditionalProperties map[string]interface{} `json:"-"`
-}
-
-// RTCOfferBodyType defines model for RTCOfferBody.Type.
-type RTCOfferBodyType string
-
-// RTCSessionEnvelope Tuya response envelope observed by the library. Unspecified envelope fields are retained.
-type RTCSessionEnvelope struct {
-	// Code Provider response code when present.
-	Code *int `json:"code,omitempty"`
-
-	// Msg Provider response message when present.
-	Msg *string `json:"msg,omitempty"`
-
-	// Result WebRTC signaling response fields consumed by the library.
-	Result *RTCSessionResult `json:"result,omitempty"`
-
-	// Success Whether the operation succeeded, when present.
-	Success *bool `json:"success,omitempty"`
-
-	// T Provider response timestamp when present.
-	T *int64 `json:"t,omitempty"`
-
-	// Tid Provider trace identifier when present.
-	Tid                  *string                `json:"tid,omitempty"`
-	AdditionalProperties map[string]interface{} `json:"-"`
-}
-
-// RTCSessionResult WebRTC signaling response fields consumed by the library.
-type RTCSessionResult struct {
-	Sdp                  *string                `json:"sdp,omitempty"`
-	SessionId            *string                `json:"session_id,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
@@ -1042,11 +1050,11 @@ type AddDeviceUserJSONRequestBody = DeviceUserBody
 // UpdateDeviceUserJSONRequestBody defines body for UpdateDeviceUser for application/json ContentType.
 type UpdateDeviceUserJSONRequestBody = DeviceUserBody
 
+// AllocateDeviceStreamJSONRequestBody defines body for AllocateDeviceStream for application/json ContentType.
+type AllocateDeviceStreamJSONRequestBody = DeviceStreamBody
+
 // GetMessageQueueConfigJSONRequestBody defines body for GetMessageQueueConfig for application/json ContentType.
 type GetMessageQueueConfigJSONRequestBody = MessageQueueConfigBody
-
-// StartRTCSessionJSONRequestBody defines body for StartRTCSession for application/json ContentType.
-type StartRTCSessionJSONRequestBody = RTCOfferBody
 
 // SendDeviceCommandsJSONRequestBody defines body for SendDeviceCommands for application/json ContentType.
 type SendDeviceCommandsJSONRequestBody = SendCommandsBody
@@ -3353,6 +3361,283 @@ func (a DeviceStatusResult) MarshalJSON() ([]byte, error) {
 		object["dpStatusRelationDTOS"], err = json.Marshal(a.DpStatusRelationDTOS)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'dpStatusRelationDTOS': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for DeviceStreamBody. Returns the specified
+// element and whether it was found
+func (a DeviceStreamBody) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for DeviceStreamBody
+func (a *DeviceStreamBody) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for DeviceStreamBody to handle AdditionalProperties
+func (a *DeviceStreamBody) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for DeviceStreamBody to handle AdditionalProperties
+func (a DeviceStreamBody) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["type"], err = json.Marshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for DeviceStreamEnvelope. Returns the specified
+// element and whether it was found
+func (a DeviceStreamEnvelope) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for DeviceStreamEnvelope
+func (a *DeviceStreamEnvelope) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for DeviceStreamEnvelope to handle AdditionalProperties
+func (a *DeviceStreamEnvelope) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["code"]; found {
+		err = json.Unmarshal(raw, &a.Code)
+		if err != nil {
+			return fmt.Errorf("error reading 'code': %w", err)
+		}
+		delete(object, "code")
+	}
+
+	if raw, found := object["msg"]; found {
+		err = json.Unmarshal(raw, &a.Msg)
+		if err != nil {
+			return fmt.Errorf("error reading 'msg': %w", err)
+		}
+		delete(object, "msg")
+	}
+
+	if raw, found := object["result"]; found {
+		err = json.Unmarshal(raw, &a.Result)
+		if err != nil {
+			return fmt.Errorf("error reading 'result': %w", err)
+		}
+		delete(object, "result")
+	}
+
+	if raw, found := object["success"]; found {
+		err = json.Unmarshal(raw, &a.Success)
+		if err != nil {
+			return fmt.Errorf("error reading 'success': %w", err)
+		}
+		delete(object, "success")
+	}
+
+	if raw, found := object["t"]; found {
+		err = json.Unmarshal(raw, &a.T)
+		if err != nil {
+			return fmt.Errorf("error reading 't': %w", err)
+		}
+		delete(object, "t")
+	}
+
+	if raw, found := object["tid"]; found {
+		err = json.Unmarshal(raw, &a.Tid)
+		if err != nil {
+			return fmt.Errorf("error reading 'tid': %w", err)
+		}
+		delete(object, "tid")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for DeviceStreamEnvelope to handle AdditionalProperties
+func (a DeviceStreamEnvelope) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Code != nil {
+		object["code"], err = json.Marshal(a.Code)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'code': %w", err)
+		}
+	}
+
+	if a.Msg != nil {
+		object["msg"], err = json.Marshal(a.Msg)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'msg': %w", err)
+		}
+	}
+
+	if a.Result != nil {
+		object["result"], err = json.Marshal(a.Result)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'result': %w", err)
+		}
+	}
+
+	if a.Success != nil {
+		object["success"], err = json.Marshal(a.Success)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'success': %w", err)
+		}
+	}
+
+	if a.T != nil {
+		object["t"], err = json.Marshal(a.T)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 't': %w", err)
+		}
+	}
+
+	if a.Tid != nil {
+		object["tid"], err = json.Marshal(a.Tid)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tid': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for DeviceStreamResult. Returns the specified
+// element and whether it was found
+func (a DeviceStreamResult) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for DeviceStreamResult
+func (a *DeviceStreamResult) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for DeviceStreamResult to handle AdditionalProperties
+func (a *DeviceStreamResult) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["url"]; found {
+		err = json.Unmarshal(raw, &a.Url)
+		if err != nil {
+			return fmt.Errorf("error reading 'url': %w", err)
+		}
+		delete(object, "url")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for DeviceStreamResult to handle AdditionalProperties
+func (a DeviceStreamResult) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Url != nil {
+		object["url"], err = json.Marshal(a.Url)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'url': %w", err)
 		}
 	}
 
@@ -6074,311 +6359,6 @@ func (a QRCodeResult) MarshalJSON() ([]byte, error) {
 		object["qrcode"], err = json.Marshal(a.Qrcode)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'qrcode': %w", err)
-		}
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for RTCOfferBody. Returns the specified
-// element and whether it was found
-func (a RTCOfferBody) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for RTCOfferBody
-func (a *RTCOfferBody) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for RTCOfferBody to handle AdditionalProperties
-func (a *RTCOfferBody) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["sdp"]; found {
-		err = json.Unmarshal(raw, &a.Sdp)
-		if err != nil {
-			return fmt.Errorf("error reading 'sdp': %w", err)
-		}
-		delete(object, "sdp")
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for RTCOfferBody to handle AdditionalProperties
-func (a RTCOfferBody) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["sdp"], err = json.Marshal(a.Sdp)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'sdp': %w", err)
-	}
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for RTCSessionEnvelope. Returns the specified
-// element and whether it was found
-func (a RTCSessionEnvelope) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for RTCSessionEnvelope
-func (a *RTCSessionEnvelope) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for RTCSessionEnvelope to handle AdditionalProperties
-func (a *RTCSessionEnvelope) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["code"]; found {
-		err = json.Unmarshal(raw, &a.Code)
-		if err != nil {
-			return fmt.Errorf("error reading 'code': %w", err)
-		}
-		delete(object, "code")
-	}
-
-	if raw, found := object["msg"]; found {
-		err = json.Unmarshal(raw, &a.Msg)
-		if err != nil {
-			return fmt.Errorf("error reading 'msg': %w", err)
-		}
-		delete(object, "msg")
-	}
-
-	if raw, found := object["result"]; found {
-		err = json.Unmarshal(raw, &a.Result)
-		if err != nil {
-			return fmt.Errorf("error reading 'result': %w", err)
-		}
-		delete(object, "result")
-	}
-
-	if raw, found := object["success"]; found {
-		err = json.Unmarshal(raw, &a.Success)
-		if err != nil {
-			return fmt.Errorf("error reading 'success': %w", err)
-		}
-		delete(object, "success")
-	}
-
-	if raw, found := object["t"]; found {
-		err = json.Unmarshal(raw, &a.T)
-		if err != nil {
-			return fmt.Errorf("error reading 't': %w", err)
-		}
-		delete(object, "t")
-	}
-
-	if raw, found := object["tid"]; found {
-		err = json.Unmarshal(raw, &a.Tid)
-		if err != nil {
-			return fmt.Errorf("error reading 'tid': %w", err)
-		}
-		delete(object, "tid")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for RTCSessionEnvelope to handle AdditionalProperties
-func (a RTCSessionEnvelope) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Code != nil {
-		object["code"], err = json.Marshal(a.Code)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'code': %w", err)
-		}
-	}
-
-	if a.Msg != nil {
-		object["msg"], err = json.Marshal(a.Msg)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'msg': %w", err)
-		}
-	}
-
-	if a.Result != nil {
-		object["result"], err = json.Marshal(a.Result)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'result': %w", err)
-		}
-	}
-
-	if a.Success != nil {
-		object["success"], err = json.Marshal(a.Success)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'success': %w", err)
-		}
-	}
-
-	if a.T != nil {
-		object["t"], err = json.Marshal(a.T)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 't': %w", err)
-		}
-	}
-
-	if a.Tid != nil {
-		object["tid"], err = json.Marshal(a.Tid)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'tid': %w", err)
-		}
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for RTCSessionResult. Returns the specified
-// element and whether it was found
-func (a RTCSessionResult) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for RTCSessionResult
-func (a *RTCSessionResult) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for RTCSessionResult to handle AdditionalProperties
-func (a *RTCSessionResult) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["sdp"]; found {
-		err = json.Unmarshal(raw, &a.Sdp)
-		if err != nil {
-			return fmt.Errorf("error reading 'sdp': %w", err)
-		}
-		delete(object, "sdp")
-	}
-
-	if raw, found := object["session_id"]; found {
-		err = json.Unmarshal(raw, &a.SessionId)
-		if err != nil {
-			return fmt.Errorf("error reading 'session_id': %w", err)
-		}
-		delete(object, "session_id")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for RTCSessionResult to handle AdditionalProperties
-func (a RTCSessionResult) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Sdp != nil {
-		object["sdp"], err = json.Marshal(a.Sdp)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'sdp': %w", err)
-		}
-	}
-
-	if a.SessionId != nil {
-		object["session_id"], err = json.Marshal(a.SessionId)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'session_id': %w", err)
 		}
 	}
 

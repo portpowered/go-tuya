@@ -19,7 +19,6 @@ type clientOptions struct {
 	authenticationURL string
 	cloudAPIURL       string
 	mqttClientFactory MQTTClientFactory
-	rtcSignaling      RTCSignaling
 }
 
 // Client contains reusable endpoint and transport configuration. Account
@@ -52,7 +51,6 @@ func NewClient(options ...Option) (*Client, error) {
 		authenticationURL: LoginURI,
 		cloudAPIURL:       regionAPIEndpointUS,
 		mqttClientFactory: newMQTTClient,
-		rtcSignaling:      nil,
 	}
 
 	for index, option := range options {
@@ -91,8 +89,7 @@ func NewClient(options ...Option) (*Client, error) {
 	return &Client{options: configured}, nil
 }
 
-// WithHTTPClient uses a caller-configured HTTP client for all HTTP operations,
-// including Tuya's HTTP-based RTC signaling requests.
+// WithHTTPClient uses a caller-configured HTTP client for all HTTP operations.
 func WithHTTPClient(client *http.Client) Option {
 	return func(options *clientOptions) error {
 		if client == nil {
@@ -199,22 +196,6 @@ func WithMQTTClientFactory(factory MQTTClientFactory) Option {
 	}
 }
 
-// WithRTCSignaling replaces the default encrypted HTTP signaling path for
-// camera sessions. Implementations may use another network edge, such as a
-// WebSocket. The implementation must be safe for concurrent use by sessions
-// created from the same Client.
-func WithRTCSignaling(signaling RTCSignaling) Option {
-	return func(options *clientOptions) error {
-		if signaling == nil {
-			return errRTCSignalingNil
-		}
-
-		options.rtcSignaling = signaling
-
-		return nil
-	}
-}
-
 func validateEndpoint(name, endpoint string) error {
 	parsed, err := url.Parse(endpoint)
 	if err != nil || parsed.Scheme == "" || parsed.Host == "" || (parsed.Scheme != "http" && parsed.Scheme != "https") {
@@ -233,7 +214,6 @@ func (c *Client) NewSession(tokens Tokens) *Session {
 	session.ClientID = c.options.clientID
 	session.AuthenticationURL = c.options.authenticationURL
 	session.mqttClientFactory = c.options.mqttClientFactory
-	session.rtcSignaling = c.options.rtcSignaling
 	session.initialize(tokens)
 
 	return session
@@ -241,10 +221,6 @@ func (c *Client) NewSession(tokens Tokens) *Session {
 
 func (s *Session) initialize(tokens Tokens) {
 	s.EncryptedClient = &EncryptedClient{Client: s}
-	if s.rtcSignaling == nil {
-		s.rtcSignaling = encryptedRTCSignaling{client: s.EncryptedClient}
-	}
-
 	s.DevicesService = &DevicesService{client: s}
 	s.AuthService = &AuthService{client: s}
 	s.HomeService = &HomeService{client: s}

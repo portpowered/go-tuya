@@ -346,16 +346,15 @@ func TestRemainingOperationsPairedReplay(t *testing.T) {
 
 			return wrapReplayOperationError(e)
 		}},
-		{"startRTCSession", func() error {
-			v, e := session.StartRTCStream(ctx, tuya.StartRTCStreamRequest{DeviceID: completeReplayFixtureDevice1, SDPOffer: "v=0 synthetic offer"})
-			if e == nil && (v.GetSessionID() != "session-1" || v.GetSDPAnswer() != "v=0 synthetic answer") {
-				return testMismatchf("RTC stream = %+v", v)
+		{"allocateDeviceStream", func() error {
+			request := tuya.GetDeviceStreamAllocateRequest{DeviceID: completeReplayFixtureDevice1, Type: tuya.StreamTypeRTSP}
+
+			v, e := session.DevicesService.GetDeviceStreamAllocate(ctx, request)
+			if e == nil && v.StreamURL != "rtsps://stream.example.invalid:443/v1/camera" {
+				return errReplayTestStreamAddress
 			}
 
 			return wrapReplayOperationError(e)
-		}},
-		{"stopRTCSession", func() error {
-			return session.StopRTCStream(ctx, tuya.StopRTCStreamRequest{DeviceID: completeReplayFixtureDevice1, SessionID: "session-1"})
 		}},
 		{"deleteDevice", func() error {
 			v, e := session.DevicesService.DeleteDevice(ctx, tuya.DeleteDeviceRequest{DeviceID: completeReplayFixtureDevice1})

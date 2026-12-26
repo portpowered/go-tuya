@@ -12,6 +12,8 @@ type Operation struct {
 const (
 	RouteAddDeviceUser             = "/v1.0/devices/%s/user"
 	MethodAddDeviceUser            = "POST"
+	RouteAllocateDeviceStream      = "/v1.0/m/ipc/%s/stream/actions/allocate"
+	MethodAllocateDeviceStream     = "POST"
 	RouteDeleteDevice              = "/v1.0/devices/%s"
 	MethodDeleteDevice             = "DELETE"
 	RouteDeleteDeviceUser          = "/v1.0/devices/%s/users/%s"
@@ -56,10 +58,6 @@ const (
 	MethodResetDeviceFactory       = "PUT"
 	RouteSendDeviceCommands        = "/v1.1/m/thing/%s/commands"
 	MethodSendDeviceCommands       = "POST"
-	RouteStartRTCSession           = "/v1.0/m/life/ipc/%s/webrtc/session"
-	MethodStartRTCSession          = "POST"
-	RouteStopRTCSession            = "/v1.0/m/life/ipc/%s/webrtc/session/%s"
-	MethodStopRTCSession           = "DELETE"
 	RouteUpdateDeviceFunctionName  = "/v1.0/devices/%s/functions/%s"
 	MethodUpdateDeviceFunctionName = "PUT"
 	RouteUpdateDeviceName          = "/v1.0/devices/%s"
@@ -74,6 +72,9 @@ const (
 
 func OperationAddDeviceUser() Operation {
 	return Operation{Method: MethodAddDeviceUser, Path: RouteAddDeviceUser}
+}
+func OperationAllocateDeviceStream() Operation {
+	return Operation{Method: MethodAllocateDeviceStream, Path: RouteAllocateDeviceStream}
 }
 func OperationDeleteDevice() Operation {
 	return Operation{Method: MethodDeleteDevice, Path: RouteDeleteDevice}
@@ -141,12 +142,6 @@ func OperationResetDeviceFactory() Operation {
 func OperationSendDeviceCommands() Operation {
 	return Operation{Method: MethodSendDeviceCommands, Path: RouteSendDeviceCommands}
 }
-func OperationStartRTCSession() Operation {
-	return Operation{Method: MethodStartRTCSession, Path: RouteStartRTCSession}
-}
-func OperationStopRTCSession() Operation {
-	return Operation{Method: MethodStopRTCSession, Path: RouteStopRTCSession}
-}
 func OperationUpdateDeviceFunctionName() Operation {
 	return Operation{Method: MethodUpdateDeviceFunctionName, Path: RouteUpdateDeviceFunctionName}
 }
@@ -165,6 +160,7 @@ func OperationValidateLoginCode() Operation {
 
 var knownOperations = []Operation{
 	OperationAddDeviceUser(),
+	OperationAllocateDeviceStream(),
 	OperationDeleteDevice(),
 	OperationDeleteDeviceUser(),
 	OperationGenerateLoginQRCode(),
@@ -187,8 +183,6 @@ var knownOperations = []Operation{
 	OperationRefreshAccessToken(),
 	OperationResetDeviceFactory(),
 	OperationSendDeviceCommands(),
-	OperationStartRTCSession(),
-	OperationStopRTCSession(),
 	OperationUpdateDeviceFunctionName(),
 	OperationUpdateDeviceName(),
 	OperationUpdateDeviceUser(),
