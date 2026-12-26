@@ -461,6 +461,41 @@ components:
           type: string
       type: object
       x-example-evidence: synthetic
+    DeviceRoomEnvelope:
+      additionalProperties: true
+      description: Tuya response envelope observed by the library. Unspecified envelope fields are retained.
+      example:
+        code: 200
+        msg: success
+        result:
+          displayOrder: 1
+          id: 3001
+          name: Kitchen
+        success: true
+        t: 1700000000000
+        tid: synthetic-trace-room-001
+      properties:
+        code:
+          description: Provider response code when present.
+          type: integer
+        msg:
+          description: Provider response message when present.
+          type: string
+        result:
+          $ref: '#/components/schemas/RoomRecord'
+          description: The room. It is absent, null or empty for a device in no room.
+        success:
+          description: Whether the operation succeeded, when present.
+          type: boolean
+        t:
+          description: Provider response timestamp when present.
+          format: int64
+          type: integer
+        tid:
+          description: Provider trace identifier when present.
+          type: string
+      type: object
+      x-example-evidence: synthetic
     DeviceSpecification:
       additionalProperties: true
       description: Specification result consumed by the library; category-specific fields are open.
@@ -1781,6 +1816,23 @@ components:
           type: string
       type: object
       x-example-evidence: synthetic
+    RoomRecord:
+      additionalProperties: true
+      description: Room fields read by the Tuya device sharing SDK 0.2.15.
+      example:
+        displayOrder: 1
+        id: 3001
+        name: Kitchen
+      properties:
+        displayOrder:
+          description: Position of the room in the home when present.
+          type: integer
+        id:
+          description: Room identifier. The SDK converts it to text, so its wire type is not known.
+        name:
+          type: string
+      type: object
+      x-example-evidence: synthetic
     SendCommandsBody:
       additionalProperties: true
       description: Command payload sent by SendCommands.
@@ -3038,6 +3090,34 @@ paths:
                 $ref: '#/components/schemas/TuyaErrorEnvelope'
           description: Error envelope varies by provider route.
       summary: List homes for the authenticated user
+      tags:
+        - Tuya private routes
+      x-go-tuya-evidence: implementation-derived
+  /v1.0/m/thing/ha/{device_id}/room:
+    get:
+      description: Implementation-derived from the Tuya device sharing SDK 0.2.15 and synthetic route tests; not provider-verified. Route illustration only. Use pkg/tuya for signed headers and encrypted query/body data. See https://portpowered.github.io/go-tuya/docs/guides/tuya/.
+      operationId: queryDeviceRoom
+      parameters:
+        - description: Tuya device ID.
+          in: path
+          name: device_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceRoomEnvelope'
+          description: Successful response envelope. The result is absent, null or empty for a device in no room.
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TuyaErrorEnvelope'
+          description: Error envelope varies by provider route.
+      summary: Get the room of a device
       tags:
         - Tuya private routes
       x-go-tuya-evidence: implementation-derived

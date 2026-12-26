@@ -16,6 +16,7 @@ const (
 	routeFixtureDevice1                     = "device-1"
 	routeFixtureDeskLamp                    = "Desk lamp"
 	routeFixtureHome1                       = "home-1"
+	routeFixtureRoom                        = "/v1.0/m/thing/ha/device-1/room"
 	routeFixtureSwitch                      = "switch"
 	routeFixtureSyntheticAccess             = "synthetic-access"
 	routeFixtureUser2                       = "user-2"
@@ -23,6 +24,18 @@ const (
 	routeFixtureV10DevicesDevice1UsersUser2 = "/v1.0/devices/device-1/users/user-2"
 	routeFixtureV10MLifeHaHomeDevices       = "/v1.0/m/life/ha/home/devices"
 )
+
+// encryptedJSON is a result that the server encrypts as it is.
+type encryptedJSON string
+
+func expectNoRoom(t *testing.T, session *Session) {
+	t.Helper()
+
+	got, err := session.HomeService.QueryDeviceRoom(context.Background(), QueryDeviceRoomRequest{DeviceID: routeFixtureDevice1})
+	if err != nil || got.Room != nil {
+		t.Fatalf("QueryDeviceRoom = %+v, %v, want no room", got.Room, err)
+	}
+}
 
 // These hand-authored responses exercise the public operation mapping and
 // request routes. They are synthetic and are not Tuya account captures.
@@ -49,6 +62,17 @@ func TestSyntheticDeviceAndHomeRoutes(t *testing.T) {
 				t.Fatalf("QueryHomes = %+v, %v", got, err)
 			}
 		}},
+		{"room", http.MethodGet, routeFixtureRoom, encryptedJSON(`{"id":3001,"name":"Kitchen","displayOrder":1}`), func(t *testing.T, s *Session) {
+			t.Helper()
+
+			got, err := s.HomeService.QueryDeviceRoom(ctx, QueryDeviceRoomRequest{DeviceID: routeFixtureDevice1})
+			if err != nil || got.Room == nil || *got.Room != (Room{ID: "3001", Name: "Kitchen", DisplayOrder: 1}) {
+				t.Fatalf("QueryDeviceRoom = %+v, %v", got.Room, err)
+			}
+		}},
+		{"no room, empty plaintext", http.MethodGet, routeFixtureRoom, encryptedJSON(""), expectNoRoom},
+		{"no room, empty text", http.MethodGet, routeFixtureRoom, encryptedJSON(`""`), expectNoRoom},
+		{"no room, null", http.MethodGet, routeFixtureRoom, encryptedJSON("null"), expectNoRoom},
 		{"home devices", http.MethodGet, routeFixtureV10MLifeHaHomeDevices, []any{device}, func(t *testing.T, s *Session) {
 			t.Helper()
 
@@ -244,10 +268,14 @@ func TestSyntheticDeviceAndHomeRoutes(t *testing.T) {
 
 				result := test.result
 				if value, ok := result.(string); ok {
+					quoted, _ := json.Marshal(value)
+					result = encryptedJSON(quoted)
+				}
+
+				if plaintext, ok := result.(encryptedJSON); ok {
 					// #nosec G401 -- synthetic response encryption mirrors Tuya's MD5 request key.
 					secretHash := md5.Sum([]byte(request.Header.Get("X-Requestid") + syntheticRefreshFixture))
 					secret := secretGenerating(request.Header.Get("X-Requestid"), "", hex.EncodeToString(secretHash[:]))
-					plaintext, _ := json.Marshal(value)
 
 					encrypted, err := aesGCMEncrypt(string(plaintext), secret)
 					if err != nil {

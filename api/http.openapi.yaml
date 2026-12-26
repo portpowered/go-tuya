@@ -947,6 +947,36 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TuyaErrorEnvelope'
+  /v1.0/m/thing/ha/{device_id}/room:
+    get:
+      operationId: queryDeviceRoom
+      summary: Get the room of a device
+      description: Implementation-derived from the Tuya device sharing SDK 0.2.15 and synthetic
+        route tests; not provider-verified. Route illustration only. Use pkg/tuya
+        for signed headers and encrypted query/body data. See https://portpowered.github.io/go-tuya/docs/guides/tuya/.
+      tags:
+      - Tuya private routes
+      x-go-tuya-evidence: implementation-derived
+      parameters:
+      - name: device_id
+        in: path
+        required: true
+        description: Tuya device ID.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response envelope. The result is absent, null or empty for a device in no room.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceRoomEnvelope'
+        default:
+          description: Error envelope varies by provider route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TuyaErrorEnvelope'
   /v1.1/m/thing/{device_id}/commands:
     post:
       operationId: sendDeviceCommands

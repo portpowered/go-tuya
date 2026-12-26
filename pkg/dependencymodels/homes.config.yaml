@@ -79,5 +79,6 @@ output-options:
   include-operation-ids:
     - queryHomes
     - queryHomeDevices
+    - queryDeviceRoom
   skip-prune: true
 package: tuyamodels

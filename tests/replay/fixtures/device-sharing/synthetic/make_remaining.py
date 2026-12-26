@@ -12,6 +12,7 @@ pairs = [
     ("getDeviceLogs", "GET", "/v1.0/devices/device-1/logs", {"type":"report", "start_time":0, "end_time":0}, None, {"logs":[], "has_next":False}),
     ("resetDeviceFactory", "PUT", "/v1.0/devices/device-1/reset-factory", None, None, True),
     ("getSubDevices", "GET", "/v1.0/devices/device-1/sub-devices", None, None, []),
+    ("queryDeviceRoom", "GET", "/v1.0/m/thing/ha/device-1/room", None, None, {"id":3001,"name":"Kitchen","displayOrder":1}),
     ("getFactoryInfos", "GET", "/v1.0/devices/factory-infos", {"device_ids":"device-1"}, None, []),
     ("addDeviceUser", "POST", "/v1.0/devices/device-1/user", None, {"nick_name":"Guest", "sex":0}, "user-2"),
     ("updateDeviceUser", "PUT", "/v1.0/devices/device-1/users/user-2", None, {"nick_name":"Guest", "sex":0}, True),
