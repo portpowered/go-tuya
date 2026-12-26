@@ -483,7 +483,7 @@ components:
           type: string
         result:
           $ref: '#/components/schemas/RoomRecord'
-          description: The room, absent or null for a device in no room.
+          description: The room. It is absent, null or empty for a device in no room.
         success:
           description: Whether the operation succeeded, when present.
           type: boolean
@@ -3110,7 +3110,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeviceRoomEnvelope'
-          description: Successful response envelope. The result is absent or null for a device in no room.
+          description: Successful response envelope. The result is absent, null or empty for a device in no room.
         default:
           content:
             application/json:

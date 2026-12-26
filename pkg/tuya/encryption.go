@@ -390,10 +390,8 @@ func populateDecryptedResult(responseData map[string]any, result any, secret str
 		return nil
 	}
 
-	// An empty string is not a ciphertext: the operation has no result.
+	// An empty string is not a ciphertext, so there is nothing to decrypt.
 	if encryptedResult == "" {
-		responseData["result"] = nil
-
 		return nil
 	}
 

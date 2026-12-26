@@ -966,7 +966,7 @@ paths:
           type: string
       responses:
         '200':
-          description: Successful response envelope. The result is absent or null for a device in no room.
+          description: Successful response envelope. The result is absent, null or empty for a device in no room.
           content:
             application/json:
               schema:

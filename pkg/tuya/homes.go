@@ -3,12 +3,16 @@ package tuya
 import (
 	"context"
 	"errors"
+	"math"
 	"strconv"
 
 	wire "github.com/portpowered/go-tuya/pkg/dependencymodels"
 )
 
-var errRoomWithoutIdentifier = errors.New("room has no identifier")
+var errRoomWithoutIdentifier = errors.New("room has no usable identifier")
+
+// maximumExactInteger is the largest integer up to which every integer has its own float64.
+const maximumExactInteger = 1<<53 - 1
 
 // HomeService provides methods for managing smart homes.
 type HomeService service
@@ -47,13 +51,17 @@ func (h *HomeService) QueryDeviceRoom(ctx context.Context, req QueryDeviceRoomRe
 		return QueryDeviceRoomResponse{}, err
 	}
 
+	if resp.Body[wire.PropertyDeviceRoomEnvelopeResult] == "" {
+		return QueryDeviceRoomResponse{Room: nil}, nil
+	}
+
 	wireResponse, err := decodeWireResponse[wire.DeviceRoomEnvelope](resp)
 	if err != nil {
 		return QueryDeviceRoomResponse{}, err
 	}
 
 	room := wireResponse.Result
-	if room == nil || (room.Id == nil && room.Name == nil) {
+	if room == nil || (room.Id == nil && room.Name == nil && room.DisplayOrder == nil && len(room.AdditionalProperties) == 0) {
 		return QueryDeviceRoomResponse{Room: nil}, nil
 	}
 
@@ -69,7 +77,8 @@ func (h *HomeService) QueryDeviceRoom(ctx context.Context, req QueryDeviceRoomRe
 	}}, nil
 }
 
-// roomIdentifier accepts a room identifier as text or as a number.
+// roomIdentifier accepts a room identifier as text or as a number. A number that the JSON decoder
+// has rounded would name another room, so it is refused.
 func roomIdentifier(value any) (string, error) {
 	switch identifier := value.(type) {
 	case string:
@@ -77,6 +86,10 @@ func roomIdentifier(value any) (string, error) {
 			return identifier, nil
 		}
 	case float64:
+		if identifier != math.Trunc(identifier) || math.Abs(identifier) > maximumExactInteger {
+			break
+		}
+
 		return strconv.FormatFloat(identifier, 'f', -1, 64), nil
 	}
 

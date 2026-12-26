@@ -165,7 +165,7 @@ components:
           type: string
           description: Provider trace identifier when present.
         result:
-          description: The room, absent or null for a device in no room.
+          description: The room. It is absent, null or empty for a device in no room.
           $ref: '#/components/schemas/RoomRecord'
       example:
         code: 200

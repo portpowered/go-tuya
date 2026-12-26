@@ -16,7 +16,7 @@ type DeviceRoomEnvelope struct {
 	// Msg Provider response message when present.
 	Msg *string `json:"msg,omitempty"`
 
-	// Result The room, absent or null for a device in no room.
+	// Result The room. It is absent, null or empty for a device in no room.
 	Result *RoomRecord `json:"result,omitempty"`
 
 	// Success Whether the operation succeeded, when present.

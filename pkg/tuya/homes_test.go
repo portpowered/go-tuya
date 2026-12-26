@@ -85,6 +85,9 @@ func TestQueryDeviceRoomRefusesARoomWithoutIdentifier(t *testing.T) {
 	for _, body := range []string{
 		`{"success":true,"result":{"name":"Kitchen"}}`,
 		`{"success":true,"result":{"id":"","name":"Kitchen"}}`,
+		`{"success":true,"result":{"id":1.5,"name":"Kitchen"}}`,
+		`{"success":true,"result":{"id":1234567890123456789,"name":"Kitchen"}}`,
+		`{"success":true,"result":{"roomId":5,"roomName":"Kitchen"}}`,
 		`{"success":true,"result":{"id":true,"name":"Kitchen"}}`,
 	} {
 		_, err := queryRoom(t, body)

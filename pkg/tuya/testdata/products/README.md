@@ -15,9 +15,10 @@ difference:
 go test ./pkg/tuya -run TestProductsMatchTheirGoldenFiles -update
 ```
 
-The samples come from the Tuya test fixtures of
-[Home Assistant](https://github.com/home-assistant/core/tree/dev/tests/components/tuya/fixtures)
+The samples come from the Tuya test fixtures of [Home
+Assistant](https://github.com/home-assistant/core/tree/dev/tests/components/tuya/fixtures)
 (dev branch, downloaded December 26, 2026), under the Apache License 2.0 in
 `UPSTREAM-LICENSE.txt`. They were changed: names, identifiers, times and free
-text are removed, and only the category, functions and state are kept. They record what a product declares and do not prove that a
-physical device obeys a command.
+text are removed, and only the category, functions and state are kept. They
+record what a product declares and do not prove that a physical device obeys a
+command.
