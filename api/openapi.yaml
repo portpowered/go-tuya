@@ -877,6 +877,36 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TuyaErrorEnvelope'
+  /v1.0/m/thing/ha/{device_id}/room:
+    get:
+      operationId: queryDeviceRoom
+      summary: Get the room of a device
+      description: Implementation-derived from the Tuya device sharing SDK 0.2.15 and synthetic route tests; not
+        provider-verified.
+        Route illustration only. Use pkg/tuya for signed headers and encrypted query/body data. See https://portpowered.github.io/go-tuya/docs/guides/schema/.
+      tags:
+      - Tuya private routes
+      x-go-tuya-evidence: implementation-derived
+      parameters:
+      - name: device_id
+        in: path
+        required: true
+        description: Tuya device ID.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response envelope. The result is absent, null or empty for a device in no room.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceRoomEnvelope'
+        default:
+          description: Error envelope varies by provider route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TuyaErrorEnvelope'
   /v1.0/m/life/ha/home/devices:
     get:
       operationId: queryHomeDevices
@@ -1915,6 +1945,41 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/HomeRecord'
+    DeviceRoomEnvelope:
+      type: object
+      description: Tuya response envelope observed by the library. Unspecified envelope fields are retained.
+      additionalProperties: true
+      properties:
+        code:
+          type: integer
+          description: Provider response code when present.
+        msg:
+          type: string
+          description: Provider response message when present.
+        success:
+          type: boolean
+          description: Whether the operation succeeded, when present.
+        t:
+          type: integer
+          description: Provider response timestamp when present.
+          format: int64
+        tid:
+          type: string
+          description: Provider trace identifier when present.
+        result:
+          $ref: '#/components/schemas/RoomRecord'
+    RoomRecord:
+      type: object
+      description: Room fields read by the Tuya device sharing SDK 0.2.15.
+      additionalProperties: true
+      properties:
+        displayOrder:
+          type: integer
+          description: Position of the room in the home when present.
+        id:
+          description: Room identifier. The SDK converts it to text, so its wire type is not known.
+        name:
+          type: string
     HomeDevicesEnvelope:
       type: object
       description: Tuya response envelope observed by the library. Unspecified envelope fields are retained.

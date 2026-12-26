@@ -30,6 +30,22 @@ if err != nil {
 fmt.Printf("Found %d devices\n", len(devices.Results))
 ```
 
+Rooms belong to the home as its owner set it up in the Tuya Smart or Smart Life
+app. Ask for the [room of a device](../../openapi/tuya-private-routes/queryDeviceRoom);
+the device sharing SDK has no call that lists the
+rooms of a home. `Room` is nil for a device in no room:
+
+```go
+response, err := session.HomeService.QueryDeviceRoom(ctx,
+    tuya.QueryDeviceRoomRequest{DeviceID: devices.Results[0].ID})
+if err != nil {
+    return err
+}
+if response.Room != nil {
+    fmt.Printf("In %s\n", response.Room.Name)
+}
+```
+
 The device service also provides status, specification, detail, log, factory,
 sub-device, and user operations. Device response values can contain local keys,
 account identifiers, location, and state. Select fields explicitly instead of
