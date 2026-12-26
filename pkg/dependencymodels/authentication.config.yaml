@@ -15,6 +15,7 @@ output-options:
     - DeviceLogsEnvelope
     - DeviceLogsResult
     - DeviceRecord
+    - DeviceRoomEnvelope
     - DeviceSpecification
     - DeviceSpecificationEnvelope
     - DeviceStatus
@@ -58,6 +59,7 @@ output-options:
     - RawSharingMessage
     - RawSharingMessageData
     - RawSharingMessageProtocol
+    - RoomRecord
     - SendCommandsBody
     - SpecificationFunction
     - SpecificationStatus

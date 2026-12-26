@@ -69,9 +69,9 @@ func listHomes(ctx context.Context, applicationClientID, accessToken, refreshTok
 ## Supported operations
 
 - Generate and validate QR login codes, and refresh tokens.
-- Query homes, devices, status, specifications, logs, factory information,
-  sub-devices, and device users. Update names, submit device commands, and
-  manage or remove devices.
+- Query homes, devices, the room of a device, status, specifications, logs,
+  factory information, sub-devices, and device users. Update names, submit
+  device commands, and manage or remove devices.
 - Listen for account and device events through the Tuya message queue.
 - Request and stop camera RTC sessions when the account and device support the
   Tuya flow.

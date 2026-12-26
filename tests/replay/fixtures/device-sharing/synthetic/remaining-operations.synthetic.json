@@ -265,6 +265,50 @@
     }
   },
   {
+    "operation_id": "queryDeviceRoom",
+    "request": {
+      "method": "GET",
+      "origin": "https://api.example.invalid",
+      "path": "/v1.0/m/thing/ha/device-1/room",
+      "query": {},
+      "headers": {
+        "X-appKey": [
+          "synthetic-client-id"
+        ],
+        "X-requestId": [
+          "<uuid>"
+        ],
+        "X-sign": [
+          "<tuya-signature>"
+        ],
+        "X-time": [
+          "<unix-millis>"
+        ],
+        "X-token": [
+          "synthetic-access-token"
+        ]
+      },
+      "body": ""
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "success": true,
+        "t": 1700000000000,
+        "result": {
+          "id": 3001,
+          "name": "Kitchen",
+          "displayOrder": 1
+        }
+      }
+    }
+  },
+  {
     "operation_id": "getFactoryInfos",
     "request": {
       "method": "GET",

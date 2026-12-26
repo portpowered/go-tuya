@@ -390,6 +390,13 @@ func populateDecryptedResult(responseData map[string]any, result any, secret str
 		return nil
 	}
 
+	// An empty string is not a ciphertext: the operation has no result.
+	if encryptedResult == "" {
+		responseData["result"] = nil
+
+		return nil
+	}
+
 	decrypted, err := aesGCMDecrypt(encryptedResult, secret)
 	if err != nil {
 		return clientError(ErrorProtocol, fmt.Errorf("failed to decrypt response: %w", err))

@@ -125,3 +125,56 @@ components:
           - code: switch_led
             value: true
       x-example-evidence: synthetic
+    RoomRecord:
+      type: object
+      description: Room fields read by the Tuya device sharing SDK 0.2.15.
+      additionalProperties: true
+      properties:
+        id:
+          description: Room identifier. The SDK converts it to text, so its wire type is not known.
+        name:
+          type: string
+        displayOrder:
+          type: integer
+          description: Position of the room in the home when present.
+      example:
+        id: 3001
+        name: Kitchen
+        displayOrder: 1
+      x-example-evidence: synthetic
+    DeviceRoomEnvelope:
+      type: object
+      description: Tuya response envelope observed by the library. Unspecified envelope
+        fields are retained.
+      additionalProperties: true
+      properties:
+        code:
+          type: integer
+          description: Provider response code when present.
+        msg:
+          type: string
+          description: Provider response message when present.
+        success:
+          type: boolean
+          description: Whether the operation succeeded, when present.
+        t:
+          type: integer
+          description: Provider response timestamp when present.
+          format: int64
+        tid:
+          type: string
+          description: Provider trace identifier when present.
+        result:
+          description: The room, absent or null for a device in no room.
+          $ref: '#/components/schemas/RoomRecord'
+      example:
+        code: 200
+        msg: success
+        success: true
+        t: 1700000000000
+        tid: synthetic-trace-room-001
+        result:
+          id: 3001
+          name: Kitchen
+          displayOrder: 1
+      x-example-evidence: synthetic

@@ -21,6 +21,7 @@ var (
 	errReplayTestMismatch            = errors.New("synthetic replay mismatch")
 	errReplayTestInvalidFixture      = errors.New("invalid synthetic replay fixture")
 	errReplayTestResetFailed         = errors.New("reset failed")
+	errReplayTestRoomFailed          = errors.New("room failed")
 	errReplayTestSignMissing         = errors.New("x-sign is missing")
 	errReplayTestSignature           = errors.New("x-sign does not authenticate request headers and encrypted data")
 	errReplayTestUpdateUserFailed    = errors.New("update user failed")

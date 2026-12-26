@@ -15,7 +15,8 @@
       "source": "api/models/homes.yaml",
       "operations": [
         "queryHomes",
-        "queryHomeDevices"
+        "queryHomeDevices",
+        "queryDeviceRoom"
       ]
     },
     {
