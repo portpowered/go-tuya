@@ -1,0 +1,116 @@
+{
+  "category": "cz",
+  "productId": "gjnozsaz",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":43200,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "relay_status",
+      "type": "Enum",
+      "values": "{\"range\":[\"power_off\",\"power_on\",\"last\"]}"
+    },
+    {
+      "code": "light_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"none\",\"relay\",\"pos\"]}"
+    },
+    {
+      "code": "child_lock",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":43200,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "add_ele",
+      "type": "Integer",
+      "values": "{\"unit\":\"kwh\",\"min\":0,\"max\":100000000,\"step\":100,\"scale\":3}"
+    },
+    {
+      "code": "cur_current",
+      "type": "Integer",
+      "values": "{\"unit\":\"mA\",\"min\":0,\"max\":30000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "cur_power",
+      "type": "Integer",
+      "values": "{\"unit\":\"W\",\"min\":0,\"max\":50000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "cur_voltage",
+      "type": "Integer",
+      "values": "{\"unit\":\"V\",\"min\":0,\"max\":5000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "relay_status",
+      "type": "Enum",
+      "values": "{\"range\":[\"power_off\",\"power_on\",\"last\"]}"
+    },
+    {
+      "code": "light_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"none\",\"relay\",\"pos\"]}"
+    },
+    {
+      "code": "child_lock",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": true
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    },
+    {
+      "code": "add_ele",
+      "value": 1500
+    },
+    {
+      "code": "cur_current",
+      "value": 33
+    },
+    {
+      "code": "cur_power",
+      "value": 30
+    },
+    {
+      "code": "cur_voltage",
+      "value": 2440
+    },
+    {
+      "code": "relay_status",
+      "value": "power_on"
+    },
+    {
+      "code": "light_mode",
+      "value": "none"
+    },
+    {
+      "code": "child_lock",
+      "value": false
+    }
+  ]
+}

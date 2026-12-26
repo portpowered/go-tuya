@@ -1,0 +1,120 @@
+{
+  "category": "cl",
+  "productId": "669wsr2w4cvinbh4",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\",\"continue\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "border",
+      "type": "Enum",
+      "values": "{\"range\":[\"up\",\"down\",\"up_delete\",\"down_delete\",\"remove_top_bottom\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\",\"continue\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "percent_state",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "work_state",
+      "type": "Enum",
+      "values": "{\"range\":[\"opening\",\"closing\"]}"
+    },
+    {
+      "code": "countdown_left",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "time_total",
+      "type": "Integer",
+      "values": "{\"unit\":\"ms\",\"min\":0,\"max\":120000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "situation_set",
+      "type": "Enum",
+      "values": "{\"range\":[\"fully_open\",\"fully_close\"]}"
+    },
+    {
+      "code": "fault",
+      "type": "Bitmap",
+      "values": "{\"label\":[\"motor_fault\"]}"
+    },
+    {
+      "code": "border",
+      "type": "Enum",
+      "values": "{\"range\":[\"up\",\"down\",\"up_delete\",\"down_delete\",\"remove_top_bottom\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "open"
+    },
+    {
+      "code": "percent_control",
+      "value": 0
+    },
+    {
+      "code": "percent_state",
+      "value": 0
+    },
+    {
+      "code": "control_back_mode",
+      "value": "forward"
+    },
+    {
+      "code": "work_state",
+      "value": "opening"
+    },
+    {
+      "code": "countdown_left",
+      "value": 0
+    },
+    {
+      "code": "time_total",
+      "value": 0
+    },
+    {
+      "code": "situation_set",
+      "value": "fully_open"
+    },
+    {
+      "code": "fault",
+      "value": 0
+    },
+    {
+      "code": "border",
+      "value": "down"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "category": "fs",
+  "productId": "g0ewlb1vmwqljzji",
+  "functions": [
+    {
+      "code": "switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"normal\",\"sleep\",\"nature\"]}"
+    },
+    {
+      "code": "fan_speed",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"]}"
+    },
+    {
+      "code": "fan_direction",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"reverse\"]}"
+    },
+    {
+      "code": "light",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "bright_value",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_value",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "countdown_set",
+      "type": "Enum",
+      "values": "{\"range\":[\"cancel\",\"1h\",\"2h\",\"4h\",\"8h\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"normal\",\"sleep\",\"nature\"]}"
+    },
+    {
+      "code": "fan_speed",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"]}"
+    },
+    {
+      "code": "fan_direction",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"reverse\"]}"
+    },
+    {
+      "code": "light",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "bright_value",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_value",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "countdown_set",
+      "type": "Enum",
+      "values": "{\"range\":[\"cancel\",\"1h\",\"2h\",\"4h\",\"8h\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch",
+      "value": true
+    },
+    {
+      "code": "mode",
+      "value": "normal"
+    },
+    {
+      "code": "fan_speed",
+      "value": 1
+    },
+    {
+      "code": "fan_direction",
+      "value": "reverse"
+    },
+    {
+      "code": "light",
+      "value": true
+    },
+    {
+      "code": "bright_value",
+      "value": 100
+    },
+    {
+      "code": "temp_value",
+      "value": 0
+    },
+    {
+      "code": "countdown_set",
+      "value": "off"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "category": "clkg",
+  "productId": "y7j64p60glp8qpx7",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":10,\"scale\":0}"
+    },
+    {
+      "code": "cur_calibration",
+      "type": "Enum",
+      "values": "{\"range\":[\"start\",\"end\"]}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "tr_timecon",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":10,\"max\":120,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":10,\"scale\":0}"
+    },
+    {
+      "code": "cur_calibration",
+      "type": "Enum",
+      "values": "{\"range\":[\"start\",\"end\"]}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "tr_timecon",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":10,\"max\":120,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "open"
+    },
+    {
+      "code": "percent_control",
+      "value": 100
+    },
+    {
+      "code": "cur_calibration",
+      "value": "start"
+    },
+    {
+      "code": "control_back_mode",
+      "value": "forward"
+    },
+    {
+      "code": "tr_timecon",
+      "value": 20
+    }
+  ]
+}

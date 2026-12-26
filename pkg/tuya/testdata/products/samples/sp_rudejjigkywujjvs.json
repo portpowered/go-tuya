@@ -1,0 +1,281 @@
+{
+  "category": "sp",
+  "productId": "rudejjigkywujjvs",
+  "functions": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_private",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "basic_nightvision",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_stop",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_control",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"0\"]}"
+    },
+    {
+      "code": "ptz_calibration",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "decibel_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "decibel_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\"]}"
+    },
+    {
+      "code": "siren_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_tracking",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_anti_flicker",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_private",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "basic_nightvision",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "sd_storge",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "sd_status",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":1,\"max\":5,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "movement_detect_pic",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_stop",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format_state",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":-20000,\"max\":20000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "ptz_control",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"0\"]}"
+    },
+    {
+      "code": "ptz_calibration",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "decibel_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "decibel_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\"]}"
+    },
+    {
+      "code": "siren_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_tracking",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "alarm_message",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "basic_anti_flicker",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "basic_flip",
+      "value": false
+    },
+    {
+      "code": "basic_osd",
+      "value": true
+    },
+    {
+      "code": "basic_private",
+      "value": true
+    },
+    {
+      "code": "motion_sensitivity",
+      "value": 1
+    },
+    {
+      "code": "basic_nightvision",
+      "value": 0
+    },
+    {
+      "code": "sd_status",
+      "value": 1
+    },
+    {
+      "code": "sd_format",
+      "value": false
+    },
+    {
+      "code": "ptz_stop",
+      "value": false
+    },
+    {
+      "code": "sd_format_state",
+      "value": 0
+    },
+    {
+      "code": "ptz_control",
+      "value": 1
+    },
+    {
+      "code": "ptz_calibration",
+      "value": false
+    },
+    {
+      "code": "motion_switch",
+      "value": true
+    },
+    {
+      "code": "decibel_switch",
+      "value": false
+    },
+    {
+      "code": "decibel_sensitivity",
+      "value": 0
+    },
+    {
+      "code": "record_switch",
+      "value": true
+    },
+    {
+      "code": "record_mode",
+      "value": 1
+    },
+    {
+      "code": "siren_switch",
+      "value": false
+    },
+    {
+      "code": "motion_tracking",
+      "value": false
+    },
+    {
+      "code": "basic_anti_flicker",
+      "value": 1
+    }
+  ]
+}

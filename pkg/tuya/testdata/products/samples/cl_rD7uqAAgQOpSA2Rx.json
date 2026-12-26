@@ -1,0 +1,24 @@
+{
+  "category": "cl",
+  "productId": "rD7uqAAgQOpSA2Rx",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"close\",\"stop\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "open"
+    }
+  ]
+}

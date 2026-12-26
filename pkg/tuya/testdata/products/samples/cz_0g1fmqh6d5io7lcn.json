@@ -1,0 +1,38 @@
+{
+  "category": "cz",
+  "productId": "0g1fmqh6d5io7lcn",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"秒\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"秒\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": false
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    }
+  ]
+}

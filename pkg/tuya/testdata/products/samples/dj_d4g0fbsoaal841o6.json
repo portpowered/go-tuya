@@ -1,0 +1,144 @@
+{
+  "category": "dj",
+  "productId": "d4g0fbsoaal841o6",
+  "functions": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "bright_value_v2",
+      "type": "Integer",
+      "values": "{\"min\":10,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_value_v2",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "scene_data_v2",
+      "type": "Json",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "rhythm_mode",
+      "type": "Raw",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "sleep_mode",
+      "type": "Raw",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "wakeup_mode",
+      "type": "Raw",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "remote_switch",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "bright_value_v2",
+      "type": "Integer",
+      "values": "{\"min\":10,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_value_v2",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "scene_data_v2",
+      "type": "Json",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "rhythm_mode",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "sleep_mode",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "wakeup_mode",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_switch",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_led",
+      "value": true
+    },
+    {
+      "code": "work_mode",
+      "value": "white"
+    },
+    {
+      "code": "bright_value_v2",
+      "value": 1000
+    },
+    {
+      "code": "temp_value_v2",
+      "value": 1000
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    },
+    {
+      "code": "remote_switch",
+      "value": true
+    }
+  ]
+}

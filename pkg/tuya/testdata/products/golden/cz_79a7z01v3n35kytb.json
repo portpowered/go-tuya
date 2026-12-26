@@ -1,0 +1,15 @@
+{
+  "capabilities": [],
+  "commands": [
+    {
+      "type": "power",
+      "code": "switch_1",
+      "value": true
+    },
+    {
+      "type": "power",
+      "code": "switch_1",
+      "value": false
+    }
+  ]
+}

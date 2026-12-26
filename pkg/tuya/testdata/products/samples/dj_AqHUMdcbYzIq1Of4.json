@@ -1,0 +1,134 @@
+{
+  "category": "dj",
+  "productId": "AqHUMdcbYzIq1Of4",
+  "functions": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "bright_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":25,\"max\":255,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "flash_scene_1",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "flash_scene_2",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "flash_scene_3",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\"]}"
+    },
+    {
+      "code": "temp_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "colour_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "scene_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "flash_scene_4",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    }
+  ],
+  "status": [
+    {
+      "code": "bright_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":25,\"max\":255,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "colour_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "scene_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "flash_scene_2",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\"]}"
+    },
+    {
+      "code": "temp_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "flash_scene_1",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "flash_scene_3",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    },
+    {
+      "code": "flash_scene_4",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":1,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":1,\"max\":255,\"step\":1,\"scale\":0}}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_led",
+      "value": false
+    },
+    {
+      "code": "work_mode",
+      "value": "colour"
+    },
+    {
+      "code": "bright_value",
+      "value": 255
+    },
+    {
+      "code": "temp_value",
+      "value": 127
+    },
+    {
+      "code": "colour_data",
+      "value": "{\"h\":1,\"s\":1,\"v\":255}"
+    },
+    {
+      "code": "scene_data",
+      "value": "{\"h\":0,\"s\":0,\"v\":0}"
+    }
+  ]
+}

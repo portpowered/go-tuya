@@ -1,0 +1,11 @@
+{
+  "capabilities": [],
+  "error": "failed to convert closed_opened: invalid lock state value: unknown",
+  "commands": [
+    {
+      "type": "lock",
+      "code": "closed_opened",
+      "value": true
+    }
+  ]
+}

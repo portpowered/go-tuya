@@ -1,0 +1,36 @@
+{
+  "category": "mcs",
+  "productId": "6ywsnauy",
+  "functions": [],
+  "status": [
+    {
+      "code": "doorcontact_state",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "battery_percentage",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temper_alarm",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "doorcontact_state",
+      "value": false
+    },
+    {
+      "code": "battery_percentage",
+      "value": 93
+    },
+    {
+      "code": "temper_alarm",
+      "value": false
+    }
+  ]
+}

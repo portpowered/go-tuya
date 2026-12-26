@@ -1,0 +1,36 @@
+{
+  "category": "wsdcg",
+  "productId": "vtA4pDd6PLUZzXgZ",
+  "functions": [],
+  "status": [
+    {
+      "code": "va_humidity",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "va_temperature",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-20,\"max\":60,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "va_battery",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":500,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "va_humidity",
+      "value": 63
+    },
+    {
+      "code": "va_battery",
+      "value": 100
+    },
+    {
+      "code": "va_temperature",
+      "value": 20
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "category": "jtmspro",
+  "productId": "uffvic2udujqykyx",
+  "functions": [
+    {
+      "code": "create_type_ack",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "create_ok",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_fp",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_psw",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "cancle_remote_create",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_cd",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "remote_no_pd_setkey",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_no_dp_key",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_face",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "lock_motor_state",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "door_input_ok_kit",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "video_request_realtime",
+      "type": "Raw",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "unlock_fingerprint",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_password",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_card",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_face",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "alarm_lock",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_request",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "battery_state",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "reverse_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_app",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "hijack",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "open_inside",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "doorbell",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "update_all_finger",
+      "type": "List",
+      "values": "{}"
+    },
+    {
+      "code": "update_all_password",
+      "type": "List",
+      "values": "{}"
+    },
+    {
+      "code": "update_all_card",
+      "type": "List",
+      "values": "{}"
+    },
+    {
+      "code": "update_all_face",
+      "type": "List",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_offline_pd",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "unlock_offline_clear",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "query_create_type",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "create_type_ack",
+      "type": "Enum",
+      "values": "{}"
+    },
+    {
+      "code": "create_ok",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "lock_allow_delete",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_fp",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_ack",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_psw",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "cancle_remote_create",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_cd",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "remote_no_pd_setkey",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_no_dp_key",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "remote_delete_face",
+      "type": "Integer",
+      "values": "{}"
+    },
+    {
+      "code": "lock_motor_state",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "door_input_ok_kit",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "video_request_realtime",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "initiative_message",
+      "type": "Raw",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "unlock_fingerprint",
+      "value": 3
+    },
+    {
+      "code": "unlock_password",
+      "value": 13
+    },
+    {
+      "code": "unlock_card",
+      "value": 10
+    },
+    {
+      "code": "unlock_face",
+      "value": 4
+    },
+    {
+      "code": "alarm_lock",
+      "value": "wrong_finger"
+    },
+    {
+      "code": "unlock_request",
+      "value": 0
+    },
+    {
+      "code": "battery_state",
+      "value": "high"
+    },
+    {
+      "code": "reverse_lock",
+      "value": false
+    },
+    {
+      "code": "unlock_app",
+      "value": 1
+    },
+    {
+      "code": "hijack",
+      "value": false
+    },
+    {
+      "code": "open_inside",
+      "value": true
+    },
+    {
+      "code": "doorbell",
+      "value": true
+    },
+    {
+      "code": "query_create_type",
+      "value": true
+    },
+    {
+      "code": "create_type_ack",
+      "value": "type_password"
+    },
+    {
+      "code": "create_ok",
+      "value": true
+    },
+    {
+      "code": "lock_allow_delete",
+      "value": false
+    },
+    {
+      "code": "remote_delete_fp",
+      "value": 0
+    },
+    {
+      "code": "remote_delete_ack",
+      "value": false
+    },
+    {
+      "code": "remote_delete_psw",
+      "value": 0
+    },
+    {
+      "code": "cancle_remote_create",
+      "value": false
+    },
+    {
+      "code": "remote_delete_cd",
+      "value": 0
+    },
+    {
+      "code": "remote_delete_face",
+      "value": 0
+    },
+    {
+      "code": "lock_motor_state",
+      "value": false
+    }
+  ]
+}

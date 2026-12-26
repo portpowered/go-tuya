@@ -1,0 +1,20 @@
+{
+  "capabilities": [
+    {
+      "type": "power",
+      "value": "off"
+    }
+  ],
+  "commands": [
+    {
+      "type": "power",
+      "code": "basic_indicator",
+      "value": true
+    },
+    {
+      "type": "power",
+      "code": "basic_indicator",
+      "value": false
+    }
+  ]
+}

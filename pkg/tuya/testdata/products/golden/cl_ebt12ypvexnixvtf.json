@@ -1,0 +1,25 @@
+{
+  "capabilities": [
+    {
+      "type": "window-covering",
+      "value": 0
+    }
+  ],
+  "commands": [
+    {
+      "type": "power",
+      "code": "control",
+      "value": true
+    },
+    {
+      "type": "power",
+      "code": "control",
+      "value": false
+    },
+    {
+      "type": "window-covering",
+      "code": "percent_control",
+      "value": 25
+    }
+  ]
+}

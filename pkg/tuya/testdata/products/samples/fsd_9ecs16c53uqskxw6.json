@@ -1,0 +1,132 @@
+{
+  "category": "fsd",
+  "productId": "9ecs16c53uqskxw6",
+  "functions": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "temp_value",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "scene_data",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "fan_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "fan_speed",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":1,\"max\":6,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "fan_direction",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"reverse\"]}"
+    },
+    {
+      "code": "countdown_left_fan",
+      "type": "Integer",
+      "values": "{\"unit\":\"min\",\"min\":0,\"max\":540,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "fan_beep",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "temp_value",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "scene_data",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "fan_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "fan_speed",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":1,\"max\":6,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "fan_direction",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"reverse\"]}"
+    },
+    {
+      "code": "countdown_left_fan",
+      "type": "Integer",
+      "values": "{\"unit\":\"min\",\"min\":0,\"max\":540,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "fan_beep",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_led",
+      "value": true
+    },
+    {
+      "code": "work_mode",
+      "value": "white"
+    },
+    {
+      "code": "temp_value",
+      "value": 0
+    },
+    {
+      "code": "fan_switch",
+      "value": true
+    },
+    {
+      "code": "fan_speed",
+      "value": 2
+    },
+    {
+      "code": "fan_direction",
+      "value": "forward"
+    },
+    {
+      "code": "countdown_left_fan",
+      "value": 0
+    },
+    {
+      "code": "fan_beep",
+      "value": false
+    }
+  ]
+}

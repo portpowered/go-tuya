@@ -1,0 +1,100 @@
+{
+  "category": "dj",
+  "productId": "amx1bgdrfab6jngb",
+  "functions": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "bright_value_v2",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":10,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_value_v2",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "scene_data_v2",
+      "type": "Json",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "bright_value_v2",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":10,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_value_v2",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "scene_data_v2",
+      "type": "Json",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_data",
+      "type": "Json",
+      "values": "{\"h\":{\"unit\":\"\",\"min\":0,\"max\":360,\"step\":1,\"scale\":0},\"s\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0},\"v\":{\"unit\":\"\",\"min\":0,\"max\":255,\"step\":1,\"scale\":0}}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_led",
+      "value": false
+    },
+    {
+      "code": "work_mode",
+      "value": "white"
+    },
+    {
+      "code": "bright_value_v2",
+      "value": 1000
+    },
+    {
+      "code": "temp_value_v2",
+      "value": 1000
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    }
+  ]
+}

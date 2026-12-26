@@ -1,0 +1,9 @@
+{
+  "capabilities": [
+    {
+      "type": "contact-sensor",
+      "value": false
+    }
+  ],
+  "commands": []
+}

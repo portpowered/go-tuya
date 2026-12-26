@@ -1,0 +1,111 @@
+{
+  "category": "wsdcg",
+  "productId": "g2y6z3p3ja2qhyav",
+  "functions": [
+    {
+      "code": "maxtemp_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "minitemp_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "maxhum_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "minihum_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "va_temperature",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "va_humidity",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "battery_percentage",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "maxtemp_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "minitemp_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"℃\",\"min\":-200,\"max\":600,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "maxhum_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "minihum_set",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_alarm",
+      "type": "Enum",
+      "values": "{\"range\":[\"loweralarm\",\"upperalarm\",\"cancel\"]}"
+    },
+    {
+      "code": "hum_alarm",
+      "type": "Enum",
+      "values": "{\"range\":[\"loweralarm\",\"upperalarm\",\"cancel\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "va_temperature",
+      "value": 185
+    },
+    {
+      "code": "va_humidity",
+      "value": 47
+    },
+    {
+      "code": "battery_percentage",
+      "value": 0
+    },
+    {
+      "code": "maxtemp_set",
+      "value": 600
+    },
+    {
+      "code": "minitemp_set",
+      "value": -100
+    },
+    {
+      "code": "maxhum_set",
+      "value": 100
+    },
+    {
+      "code": "minihum_set",
+      "value": 0
+    },
+    {
+      "code": "temp_alarm",
+      "value": "cancel"
+    },
+    {
+      "code": "hum_alarm",
+      "value": "cancel"
+    }
+  ]
+}

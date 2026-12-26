@@ -1,0 +1,435 @@
+{
+  "category": "sp",
+  "productId": "sdd5f5f2dl5wydjf",
+  "functions": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "basic_wdr",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_record",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_stop",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_control",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]}"
+    },
+    {
+      "code": "ipc_auto_siren",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "nightvision_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"auto\",\"ir_mode\",\"color_mode\"]}"
+    },
+    {
+      "code": "ptz_calibration",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "wireless_lowpower",
+      "type": "Integer",
+      "values": "{\"min\":10,\"max\":50,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "wireless_awake",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\"]}"
+    },
+    {
+      "code": "pir_switch",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\",\"3\",\"4\"]}"
+    },
+    {
+      "code": "siren_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_device_volume",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":1,\"max\":10,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "motion_tracking",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "device_restart",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "humanoid_filter",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "cruise_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "cruise_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "ipc_work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "basic_flip",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_osd",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_sensitivity",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\"]}"
+    },
+    {
+      "code": "basic_wdr",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_storge",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "sd_status",
+      "type": "Integer",
+      "values": "{\"min\":1,\"max\":5,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "sd_format",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_record",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "movement_detect_pic",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "ptz_stop",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "sd_format_state",
+      "type": "Integer",
+      "values": "{\"min\":-20000,\"max\":200000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "ptz_control",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]}"
+    },
+    {
+      "code": "ipc_auto_siren",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "nightvision_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"auto\",\"ir_mode\",\"color_mode\"]}"
+    },
+    {
+      "code": "battery_report_cap",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":15,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "ptz_calibration",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "motion_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "doorbell_active",
+      "type": "String",
+      "values": "{\"maxlen\":255}"
+    },
+    {
+      "code": "wireless_electricity",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "wireless_powermode",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "wireless_lowpower",
+      "type": "Integer",
+      "values": "{\"min\":10,\"max\":50,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "wireless_awake",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "record_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"1\",\"2\"]}"
+    },
+    {
+      "code": "pir_switch",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\",\"2\",\"3\",\"4\"]}"
+    },
+    {
+      "code": "doorbell_pic",
+      "type": "Raw",
+      "values": "{}"
+    },
+    {
+      "code": "siren_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "basic_device_volume",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":1,\"max\":10,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "motion_tracking",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "device_restart",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "humanoid_filter",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "cruise_switch",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "cruise_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "alarm_message",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "ipc_work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"0\",\"1\"]}"
+    },
+    {
+      "code": "initiative_message",
+      "type": "Raw",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "basic_flip",
+      "value": false
+    },
+    {
+      "code": "basic_osd",
+      "value": true
+    },
+    {
+      "code": "motion_sensitivity",
+      "value": 1
+    },
+    {
+      "code": "basic_wdr",
+      "value": false
+    },
+    {
+      "code": "sd_status",
+      "value": 1
+    },
+    {
+      "code": "sd_format",
+      "value": false
+    },
+    {
+      "code": "motion_record",
+      "value": false
+    },
+    {
+      "code": "ptz_stop",
+      "value": true
+    },
+    {
+      "code": "sd_format_state",
+      "value": 0
+    },
+    {
+      "code": "ptz_control",
+      "value": 5
+    },
+    {
+      "code": "ipc_auto_siren",
+      "value": false
+    },
+    {
+      "code": "nightvision_mode",
+      "value": "auto"
+    },
+    {
+      "code": "battery_report_cap",
+      "value": 1
+    },
+    {
+      "code": "ptz_calibration",
+      "value": false
+    },
+    {
+      "code": "motion_switch",
+      "value": true
+    },
+    {
+      "code": "wireless_electricity",
+      "value": 80
+    },
+    {
+      "code": "wireless_powermode",
+      "value": 0
+    },
+    {
+      "code": "wireless_lowpower",
+      "value": 10
+    },
+    {
+      "code": "wireless_awake",
+      "value": false
+    },
+    {
+      "code": "record_switch",
+      "value": true
+    },
+    {
+      "code": "record_mode",
+      "value": 1
+    },
+    {
+      "code": "pir_switch",
+      "value": 2
+    },
+    {
+      "code": "siren_switch",
+      "value": false
+    },
+    {
+      "code": "basic_device_volume",
+      "value": 1
+    },
+    {
+      "code": "motion_tracking",
+      "value": true
+    },
+    {
+      "code": "device_restart",
+      "value": false
+    },
+    {
+      "code": "humanoid_filter",
+      "value": true
+    },
+    {
+      "code": "cruise_switch",
+      "value": false
+    },
+    {
+      "code": "cruise_mode",
+      "value": 0
+    },
+    {
+      "code": "ipc_work_mode",
+      "value": 0
+    }
+  ]
+}

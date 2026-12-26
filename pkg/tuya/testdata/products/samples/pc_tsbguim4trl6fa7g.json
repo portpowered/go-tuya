@@ -1,0 +1,158 @@
+{
+  "category": "pc",
+  "productId": "tsbguim4trl6fa7g",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_2",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_3",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_usb1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "countdown_2",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "countdown_3",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "countdown_usb1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_2",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_3",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "switch_usb1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "countdown_2",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "countdown_3",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "countdown_usb1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "add_ele",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":0,\"max\":50000,\"step\":100,\"scale\":3}"
+    },
+    {
+      "code": "cur_current",
+      "type": "Integer",
+      "values": "{\"unit\":\"mA\",\"min\":0,\"max\":30000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "cur_power",
+      "type": "Integer",
+      "values": "{\"unit\":\"W\",\"min\":0,\"max\":50000,\"step\":1,\"scale\":1}"
+    },
+    {
+      "code": "cur_voltage",
+      "type": "Integer",
+      "values": "{\"unit\":\"V\",\"min\":0,\"max\":5000,\"step\":1,\"scale\":1}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": false
+    },
+    {
+      "code": "switch_2",
+      "value": true
+    },
+    {
+      "code": "switch_3",
+      "value": false
+    },
+    {
+      "code": "switch_usb1",
+      "value": false
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    },
+    {
+      "code": "countdown_2",
+      "value": 0
+    },
+    {
+      "code": "countdown_3",
+      "value": 0
+    },
+    {
+      "code": "countdown_usb1",
+      "value": 0
+    },
+    {
+      "code": "add_ele",
+      "value": 2
+    },
+    {
+      "code": "cur_current",
+      "value": 0
+    },
+    {
+      "code": "cur_power",
+      "value": 0
+    },
+    {
+      "code": "cur_voltage",
+      "value": 0
+    }
+  ]
+}

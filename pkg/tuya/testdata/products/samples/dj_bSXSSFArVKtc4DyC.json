@@ -1,0 +1,38 @@
+{
+  "category": "dj",
+  "productId": "bSXSSFArVKtc4DyC",
+  "functions": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "bright_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":25,\"max\":255,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "bright_value",
+      "type": "Integer",
+      "values": "{\"unit\":\"\",\"min\":25,\"max\":255,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_led",
+      "value": false
+    },
+    {
+      "code": "bright_value",
+      "value": 11
+    }
+  ]
+}

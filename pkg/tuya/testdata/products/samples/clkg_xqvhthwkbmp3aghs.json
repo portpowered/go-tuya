@@ -1,0 +1,94 @@
+{
+  "category": "clkg",
+  "productId": "xqvhthwkbmp3aghs",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":10,\"scale\":0}"
+    },
+    {
+      "code": "cur_calibration",
+      "type": "Enum",
+      "values": "{\"range\":[\"start\",\"end\"]}"
+    },
+    {
+      "code": "switch_backlight",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "tr_timecon",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":10,\"max\":240,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":10,\"scale\":0}"
+    },
+    {
+      "code": "cur_calibration",
+      "type": "Enum",
+      "values": "{\"range\":[\"start\",\"end\"]}"
+    },
+    {
+      "code": "switch_backlight",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "tr_timecon",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":10,\"max\":240,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "stop"
+    },
+    {
+      "code": "percent_control",
+      "value": 0
+    },
+    {
+      "code": "cur_calibration",
+      "value": "end"
+    },
+    {
+      "code": "switch_backlight",
+      "value": false
+    },
+    {
+      "code": "control_back_mode",
+      "value": "forward"
+    },
+    {
+      "code": "tr_timecon",
+      "value": 32
+    }
+  ]
+}

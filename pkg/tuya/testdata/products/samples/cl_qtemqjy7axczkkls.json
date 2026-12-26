@@ -1,0 +1,88 @@
+{
+  "category": "cl",
+  "productId": "qtemqjy7axczkkls",
+  "functions": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    }
+  ],
+  "status": [
+    {
+      "code": "control",
+      "type": "Enum",
+      "values": "{\"range\":[\"open\",\"stop\",\"close\"]}"
+    },
+    {
+      "code": "percent_control",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "percent_state",
+      "type": "Integer",
+      "values": "{\"unit\":\"%\",\"min\":0,\"max\":100,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "control_back_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"forward\",\"back\"]}"
+    },
+    {
+      "code": "work_state",
+      "type": "Enum",
+      "values": "{\"range\":[\"opening\",\"closing\"]}"
+    },
+    {
+      "code": "time_total",
+      "type": "Integer",
+      "values": "{\"unit\":\"ms\",\"min\":0,\"max\":120000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "fault",
+      "type": "Bitmap",
+      "values": "{\"label\":[\"motor_fault\"]}"
+    }
+  ],
+  "state": [
+    {
+      "code": "control",
+      "value": "close"
+    },
+    {
+      "code": "percent_control",
+      "value": 100
+    },
+    {
+      "code": "percent_state",
+      "value": 100
+    },
+    {
+      "code": "control_back_mode",
+      "value": "forward"
+    },
+    {
+      "code": "work_state",
+      "value": "opening"
+    },
+    {
+      "code": "time_total",
+      "value": 500
+    },
+    {
+      "code": "fault",
+      "value": 0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "category": "dj",
+  "productId": "8ugheslg",
+  "functions": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "work_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+    },
+    {
+      "code": "bright_value_v2",
+      "type": "Integer",
+      "values": "{\"min\":10,\"max\":1000,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "temp_value_v2",
+      "type": "Integer",
+      "values": "{\"min\":0,\"max\":1000,\"step\":1,\"scale\":0}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_led",
+      "type": "Boolean",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_led",
+      "value": true
+    }
+  ]
+}

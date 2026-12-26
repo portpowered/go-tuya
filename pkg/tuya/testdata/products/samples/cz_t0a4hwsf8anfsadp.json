@@ -1,0 +1,110 @@
+{
+  "category": "cz",
+  "productId": "t0a4hwsf8anfsadp",
+  "functions": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "relay_status",
+      "type": "Enum",
+      "values": "{\"range\":[\"power_off\",\"power_on\",\"last\"]}"
+    },
+    {
+      "code": "light_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"relay\",\"pos\",\"none\"]}"
+    },
+    {
+      "code": "child_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "cycle_time",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "random_time",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "switch_inching",
+      "type": "String",
+      "values": "{}"
+    }
+  ],
+  "status": [
+    {
+      "code": "switch_1",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "countdown_1",
+      "type": "Integer",
+      "values": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"step\":1,\"scale\":0}"
+    },
+    {
+      "code": "relay_status",
+      "type": "Enum",
+      "values": "{\"range\":[\"power_off\",\"power_on\",\"last\"]}"
+    },
+    {
+      "code": "light_mode",
+      "type": "Enum",
+      "values": "{\"range\":[\"relay\",\"pos\",\"none\"]}"
+    },
+    {
+      "code": "child_lock",
+      "type": "Boolean",
+      "values": "{}"
+    },
+    {
+      "code": "cycle_time",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "random_time",
+      "type": "String",
+      "values": "{}"
+    },
+    {
+      "code": "switch_inching",
+      "type": "String",
+      "values": "{}"
+    }
+  ],
+  "state": [
+    {
+      "code": "switch_1",
+      "value": true
+    },
+    {
+      "code": "countdown_1",
+      "value": 0
+    },
+    {
+      "code": "relay_status",
+      "value": "power_on"
+    },
+    {
+      "code": "light_mode",
+      "value": "relay"
+    },
+    {
+      "code": "child_lock",
+      "value": false
+    }
+  ]
+}
